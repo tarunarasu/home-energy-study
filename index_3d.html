@@ -57,7 +57,7 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
 .tut-title{font-size:21px;font-weight:600;color:#fff;margin-bottom:4px}
 .tut-text{font-size:15px;color:rgba(255,255,255,0.75);line-height:1.4}
 .tut-progress{font-size:12px;font-weight:500;color:#4ade80;margin-top:8px;text-transform:uppercase;letter-spacing:0.5px}
-.tut-dismiss-btn{pointer-events:auto;margin-top:12px;font-family:'Fredoka',sans-serif;background:linear-gradient(180deg,#4ade80,#22c55e);color:#052e12;border:none;border-radius:12px;padding:8px 22px;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 3px 0 #15803d}
+.tut-dismiss-btn{pointer-events:auto;margin-top:12px;font-family:'Fredoka',sans-serif;background:linear-gradient(180deg,#4ade80,#22c55e);color:#052e12;border:none;border-radius:12px;padding:8px 22px;min-height:44px;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 3px 0 #15803d}
 .tut-dismiss-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #15803d}
 #tutorial-pointer{position:absolute;transform:translate(-50%,-100%);font-size:38px;line-height:1;display:none;pointer-events:none;animation:need-bob 1s ease-in-out infinite;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.6));z-index:19}
 
@@ -86,7 +86,8 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
 .panel-title{font-size:20px;font-weight:600;color:#fff;margin-bottom:12px}
 .panel-readout{font-size:16px;color:rgba(255,255,255,0.55);margin-top:10px;line-height:1.5}
 #control-panel input[type=range]{width:100%}
-#control-panel button{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);color:#e2e8f0;padding:10px 16px;border-radius:10px;font-size:16px;font-weight:500;cursor:pointer}
+#control-panel button{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);color:#e2e8f0;padding:13px 16px;min-height:44px;border-radius:10px;font-size:16px;font-weight:500;cursor:pointer}
+#cost-details summary{cursor:pointer}
 #control-panel button:hover{background:rgba(255,255,255,0.12)}
 
 #info-panel{border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:12px;margin-bottom:2px}
@@ -120,7 +121,7 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
 .comfort-tooltip .ct-total{color:#fff;font-weight:700;border-bottom:1px solid rgba(255,255,255,0.15);padding-bottom:4px;margin-bottom:4px}
 #hud-comfort-stat:hover .comfort-tooltip, #hud-comfort-stat:focus-within .comfort-tooltip{opacity:1;transform:translateY(0)}
 .hud-speed{display:flex;gap:3px;margin-left:auto;background:rgba(0,0,0,0.28);border:1px solid rgba(255,255,255,0.12);border-radius:999px;padding:4px;box-shadow:inset 0 2px 5px rgba(0,0,0,0.35)}
-.hud-speed-btn{background:transparent;border:none;color:rgba(255,255,255,0.6);padding:8px 18px;border-radius:999px;font-size:16px;font-weight:500;cursor:pointer;transition:all .15s ease}
+.hud-speed-btn{background:transparent;border:none;color:rgba(255,255,255,0.6);padding:12px 16px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-size:16px;font-weight:500;cursor:pointer;transition:all .15s ease}
 .hud-speed-btn:hover{background:rgba(255,255,255,0.1);color:#fff}
 .hud-speed-btn.active{background:linear-gradient(180deg,#4ade80,#22c55e);color:#052e12;font-weight:700;box-shadow:0 2px 6px rgba(34,197,94,0.45)}
 
@@ -135,11 +136,11 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
 .dr-tips{text-align:left;margin:4px 0 22px;display:flex;flex-direction:column;gap:8px}
 .dr-tip-row{background:rgba(255,255,255,0.06);border:1px solid rgba(147,197,253,0.25);border-radius:10px;padding:11px 15px;font-size:16px;color:rgba(255,255,255,0.9);line-height:1.4}
 .dr-tip-row.dr-tip-main{background:rgba(147,197,253,0.14);border-color:rgba(147,197,253,0.5);font-weight:600}
-.dr-tip-row.dr-tip-clickable{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:background .12s ease,border-color .12s ease}
+.dr-tip-row.dr-tip-clickable{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;transition:background .12s ease,border-color .12s ease}
 .dr-tip-row.dr-tip-clickable:hover{background:rgba(74,222,128,0.14);border-color:rgba(74,222,128,0.55)}
 .dr-tip-go{flex-shrink:0;font-size:13px;font-weight:700;color:#4ade80;white-space:nowrap}
 .game-btn{font-family:'Fredoka',sans-serif;background:linear-gradient(180deg,#4ade80,#22c55e);color:#052e12;border:none;border-radius:16px;padding:16px 34px;font-size:22px;font-weight:600;cursor:pointer;box-shadow:0 4px 0 #15803d, 0 6px 14px rgba(0,0,0,0.3);transition:transform .08s ease;margin:4px}
-.game-btn-secondary{font-family:'Fredoka',sans-serif;background:transparent;color:rgba(255,255,255,0.55);border:none;padding:10px 18px;font-size:15px;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px;margin:4px;display:block}
+.game-btn-secondary{font-family:'Fredoka',sans-serif;background:transparent;color:rgba(255,255,255,0.55);border:none;padding:13px 18px;min-height:44px;font-size:15px;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px;margin:4px;display:block}
 .game-btn-secondary:hover{color:rgba(255,255,255,0.8)}
 .game-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #15803d}
 .game-btn.secondary{background:linear-gradient(180deg,#60a5fa,#3b82f6);box-shadow:0 4px 0 #1d4ed8, 0 6px 14px rgba(0,0,0,0.3)}
@@ -167,13 +168,64 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
 .dt-intervals{font-size:13px;color:rgba(255,255,255,0.5);margin-top:6px;line-height:1.6}
 .dt-intervals b{color:rgba(255,255,255,0.85);font-weight:500}
 
-@media (max-width: 700px){
+/* phone — stack the 3D view above the sidebar; scene height scales with
+   viewport instead of a flat value so it isn't wasteful on tall phones or
+   cramped on short ones */
+@media (max-width: 767px){
   body{padding:12px}
   #hud-bar{gap:12px;padding:10px 12px}
+  /* 5 buttons at the desktop/tablet min-width:44px each would overflow a
+     375px-wide phone screen — keep the full 44px touch-friendly height but
+     narrow the width and tighten gaps so the whole row fits */
+  .hud-speed{gap:4px}
+  .hud-speed-btn{padding:12px 10px;min-width:36px}
   .hud-value{font-size:18px}
   #game-layout{flex-direction:column;max-width:100%}
-  #scene-container{height:360px}
+  /* flex:1's flex-basis:0% (set on #scene-container at the top of this file)
+     would otherwise override the explicit height below once the main axis
+     becomes vertical in a column layout — flex:none lets height win */
+  #scene-container{flex:none;height:clamp(320px, 58vh, 520px)}
+  #scene-container{flex:none;height:clamp(320px, 58dvh, 520px)} /* progressive enhancement — ignored where dvh is unsupported */
   #control-panel{width:100%}
+
+  /* Sparky's character image sits beside the tutorial/DR/toast cards in a
+     shrink-wrapped flex row with no width cap of its own — at phone widths
+     his full-size (150px tall) image was eating most of the available
+     space, squeezing the text column down to an unreadably narrow, tall
+     sliver. Shrinking him and giving the row an explicit max-width fixes it
+     while keeping him beside the text (not above/below) as intended. */
+  /* an explicit width (not max-width) is needed here: with only `left:50%`
+     set and no `right`, an absolutely-positioned shrink-to-fit box's
+     available width is computed from that 50% point to the container's
+     edge — effectively HALF the real container width — which is what was
+     squeezing the card so hard; giving it a real width removes that
+     ambiguity entirely */
+  #tutorial-step-card, #dr-event-screen{width:94%}
+  .tut-card-body{max-width:min(76%,420px)}
+  .dr-card-body{max-width:min(76%,380px)}
+  .sparky-figure-xl{height:80px}
+  .sparky-figure-lg{height:70px}
+}
+
+/* tablet — desktop row layout still works, just reclaim some width/height
+   for the scene since 330px is a bigger share of a tablet's width than a
+   desktop's */
+@media (min-width: 768px) and (max-width: 1024px){
+  #control-panel{width:280px}
+  #scene-container{height:min(75vh, 900px)}
+}
+
+/* short/landscape phones — stacking to a column here would crush the 3D
+   view into almost nothing, so keep the row layout and just narrow the
+   sidebar instead. Placed after the tablet block so it wins for the narrow
+   overlap case (a 768-900px-wide but short landscape phone also matches the
+   tablet width range) — genuinely short+landscape should always get this
+   phone-specific sizing, not the tablet's. */
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 520px){
+  #game-layout{flex-direction:row}
+  #scene-container{height:calc(100vh - 110px)}
+  #scene-container{height:calc(100dvh - 110px)}
+  #control-panel{width:230px}
 }
 </style>
 
@@ -187,21 +239,6 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
 </script>
 </head>
 <body>
-<script>
-// Auto-seeds the arrange-mode furniture layout used when this game was
-// shared, so it looks the same for whoever opens this copy -- without this,
-// a fresh browser has no saved layout and falls back to the plain default
-// room (arrange-mode layouts live in localStorage, which isn't a file and
-// can't be bundled into a shared zip any other way). Only seeds if this
-// browser doesn't already have a layout saved, so it never overwrites
-// someone's own arrangement.
-(function(){
-  var KEY = 'homeEnergyStudy3d_layout_v1';
-  if(!localStorage.getItem(KEY)){
-    localStorage.setItem(KEY, "{\"bedroom_window\":{\"x\":-6,\"z\":-9.75,\"rotY\":0,\"scale\":1},\"living_window\":{\"x\":1,\"z\":-9.75,\"rotY\":0,\"scale\":1},\"kitchen_window\":{\"x\":-4,\"z\":9.4,\"rotY\":-3.142,\"scale\":1},\"bathroom_window\":{\"x\":9.75,\"z\":2,\"rotY\":-1.571,\"scale\":1},\"front_door\":{\"x\":7.1,\"z\":-6,\"rotY\":0,\"scale\":1},\"back_door\":{\"x\":-2,\"z\":7,\"rotY\":1.571,\"scale\":1},\"thermostat\":{\"x\":6,\"z\":-7.85,\"rotY\":0,\"scale\":1},\"lights\":{\"x\":7,\"z\":-1,\"rotY\":0,\"scale\":1},\"hotwater\":{\"x\":7,\"z\":6.5,\"rotY\":0,\"scale\":1},\"bed\":{\"x\":-2.5,\"z\":-6,\"rotY\":-1.571,\"scale\":1},\"couch\":{\"x\":3,\"z\":-3,\"rotY\":-3.142,\"scale\":1},\"fridge\":{\"x\":-0.5,\"z\":4.5,\"rotY\":-1.571,\"scale\":1},\"laundry\":{\"x\":7,\"z\":5,\"rotY\":3.142,\"scale\":1},\"coffee_table\":{\"x\":3,\"z\":-5.5,\"rotY\":0,\"scale\":1},\"oven\":{\"x\":-7,\"z\":3,\"rotY\":0,\"scale\":1.21},\"toilet\":{\"x\":6.5,\"z\":1.5,\"rotY\":-0.785,\"scale\":1},\"dishwasher\":{\"x\":-7,\"z\":4.5,\"rotY\":1.571,\"scale\":1.61},\"tv\":{\"x\":3,\"z\":-7.7,\"rotY\":0,\"scale\":1},\"bedroom_plant\":{\"x\":-6.5,\"z\":-1.3,\"rotY\":0,\"scale\":1},\"bathtub\":{\"x\":2,\"z\":7,\"rotY\":-4.712,\"scale\":1},\"cabinet\":{\"x\":-8,\"z\":5.5,\"rotY\":0,\"scale\":1},\"rug\":{\"x\":3,\"z\":-5.5,\"rotY\":0,\"scale\":1},\"bedroom_painting\":{\"x\":-7.5,\"z\":-4.5,\"rotY\":-6.283,\"scale\":1},\"sink\":{\"x\":4,\"z\":0.5,\"rotY\":-1.571,\"scale\":1},\"shelf\":{\"x\":-0.5,\"z\":6.5,\"rotY\":-1.571,\"scale\":1},\"living_painting\":{\"x\":7.5,\"z\":-5,\"rotY\":-3.142,\"scale\":1},\"mirror\":{\"x\":4,\"z\":0.15,\"rotY\":-1.571,\"scale\":1},\"custom_0_doormat\":{\"x\":7.5,\"z\":-2,\"rotY\":-1.571,\"scale\":1,\"spawn\":{\"source\":\"psx\",\"file\":\"doormat\"}},\"custom_3_trashBin\":{\"x\":-0.5,\"z\":0.5,\"rotY\":0,\"scale\":1,\"spawn\":{\"source\":\"psx\",\"file\":\"trashBin\"}},\"custom_4_Bathroom_Sink\":{\"x\":0,\"z\":0,\"rotY\":0,\"scale\":1,\"spawn\":{\"source\":\"fbx\",\"file\":\"Bathroom/Sink\"}},\"custom_5_Bathroom_Sink\":{\"x\":0,\"z\":0,\"rotY\":0,\"scale\":1,\"spawn\":{\"source\":\"fbx\",\"file\":\"Bathroom/Sink\"}},\"custom_6_Bathroom_Sink\":{\"x\":0,\"z\":0,\"rotY\":0,\"scale\":1,\"spawn\":{\"source\":\"fbx\",\"file\":\"Bathroom/Sink\"}},\"custom_7_Bathroom_Sink\":{\"x\":0,\"z\":0,\"rotY\":0,\"scale\":1,\"spawn\":{\"source\":\"fbx\",\"file\":\"Bathroom/Sink\"}},\"custom_8_Bathroom_Sink\":{\"x\":0,\"z\":0,\"rotY\":0,\"scale\":1,\"spawn\":{\"source\":\"fbx\",\"file\":\"Bathroom/Sink\"}},\"custom_9_cabinetBig\":{\"x\":-7.5,\"z\":-1,\"rotY\":-4.712,\"scale\":1,\"spawn\":{\"source\":\"psx\",\"file\":\"cabinetBig\"}},\"custom_10_cabinetHigh\":{\"x\":0,\"z\":0,\"rotY\":0,\"scale\":1,\"spawn\":{\"source\":\"psx\",\"file\":\"cabinetHigh\"}},\"custom_11_cabinetHigh\":{\"x\":0,\"z\":0,\"rotY\":0,\"scale\":1,\"spawn\":{\"source\":\"psx\",\"file\":\"cabinetHigh\"}},\"custom_12_cabinetHigh\":{\"x\":0,\"z\":0,\"rotY\":0,\"scale\":1,\"spawn\":{\"source\":\"psx\",\"file\":\"cabinetHigh\"}},\"custom_13_cabinetHighCorner\":{\"x\":0,\"z\":0,\"rotY\":0,\"scale\":1,\"spawn\":{\"source\":\"psx\",\"file\":\"cabinetHighCorner\"}},\"custom_14_cabinetHighCorner\":{\"x\":-2,\"z\":0.5,\"rotY\":0,\"scale\":2.5,\"spawn\":{\"source\":\"psx\",\"file\":\"cabinetHighCorner\"}},\"custom_15_cabinetBig\":{\"x\":-7.5,\"z\":-2.5,\"rotY\":-4.712,\"scale\":1,\"spawn\":{\"source\":\"psx\",\"file\":\"cabinetBig\"}},\"custom_17_cabinetSink\":{\"x\":-8,\"z\":6.5,\"rotY\":0,\"scale\":1.1,\"spawn\":{\"source\":\"psx\",\"file\":\"cabinetSink\"}},\"custom_18_cabinetLow\":{\"x\":-6.5,\"z\":8,\"rotY\":-4.712,\"scale\":1,\"spawn\":{\"source\":\"psx\",\"file\":\"cabinetLow\"}},\"custom_19_cabinetLowCorner\":{\"x\":-7.5,\"z\":8,\"rotY\":-4.712,\"scale\":1,\"spawn\":{\"source\":\"psx\",\"file\":\"cabinetLowCorner\"}},\"custom_0_couchBig2\":{\"x\":0.5,\"z\":-5.5,\"rotY\":-4.712,\"scale\":1,\"spawn\":{\"source\":\"psx\",\"file\":\"couchBig2\"}},\"custom_6_table\":{\"x\":-7,\"z\":-6.5,\"rotY\":-1.571,\"scale\":1,\"spawn\":{\"source\":\"psx\",\"file\":\"table\"}},\"custom_12_chair2\":{\"x\":-6,\"z\":-6.5,\"rotY\":-1.571,\"scale\":0.91,\"spawn\":{\"source\":\"psx\",\"file\":\"chair2\"}}}");
-  }
-})();
-</script>
 
 <div class="game-overlay" id="start-screen">
   <div class="overlay-card">
@@ -323,9 +360,11 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
       <div class="rate-strip" id="rate-strip"></div>
       <div class="rate-legend" id="rate-legend"></div>
       <div id="dr-banner"></div>
-      <div class="info-title">Cost by device</div>
-      <div id="cost-breakdown"></div>
-      <div id="annual-savings-box">Estimated yearly savings: calculating…</div>
+      <details id="cost-details" open>
+        <summary class="info-title">Cost by device &amp; savings</summary>
+        <div id="cost-breakdown"></div>
+        <div id="annual-savings-box">Estimated yearly savings: calculating…</div>
+      </details>
     </div>
     <div id="panel-placeholder">Click an appliance in the room to adjust it.</div>
 
@@ -363,6 +402,14 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
 <pre id="output">running self-test…</pre>
 
 <script>
+// collapse the denser cost/savings detail by default on phones, so the
+// above-the-fold sidebar favors the actively-relevant rate info while
+// playing; desktop keeps it open (unchanged from before this existed)
+if (matchMedia('(max-width:767px)').matches) {
+  const costDetails = document.getElementById('cost-details');
+  if (costDetails) costDetails.removeAttribute('open');
+}
+
 // ══════════════════════════════════════════════════════════════════════════
 // PHASE A — continuous-time simulation engine + data model
 // Ported from index_2_2026-07-23_TA.html's turn-based/per-block engine.
@@ -1619,6 +1666,24 @@ async function initScene(){
     obj.traverse(o=>{ if(o.isMesh){ o.userData.applianceId = id; applianceMeshes.push(o); } });
     appliances[id] = obj;
 
+    // invisible padded hit-box — appliance meshes are small, furniture-scale
+    // targets viewed from 14-32 world units away, so raycasting against the
+    // exact visible geometry alone is hard to tap precisely on a phone
+    // screen. Widens the tappable/clickable area without changing anything
+    // visible. Uses opacity:0 rather than visible:false since an invisible
+    // object is skipped by the raycaster entirely.
+    const hitBox = new THREE.Box3().setFromObject(obj);
+    const hitSize = hitBox.getSize(new THREE.Vector3());
+    const HIT_PAD = 0.35;
+    const hit = new THREE.Mesh(
+      new THREE.BoxGeometry(hitSize.x + HIT_PAD*2, hitSize.y + HIT_PAD*2, hitSize.z + HIT_PAD*2),
+      new THREE.MeshBasicMaterial({ transparent:true, opacity:0, depthWrite:false })
+    );
+    hit.position.copy(hitBox.getCenter(new THREE.Vector3())).sub(obj.position);
+    hit.userData.applianceId = id;
+    obj.add(hit);
+    applianceMeshes.push(hit);
+
     const info = APPLIANCE_LABELS[id];
     if(info){
       const div = document.createElement('div');
@@ -2048,6 +2113,13 @@ async function initScene(){
   controls.minPolarAngle = 0.2;              // ~11° from vertical — not fully overhead
   controls.maxPolarAngle = 1.3;              // ~74° from vertical — not fully flat
   controls.update();
+  // two-finger touch pan (or desktop middle/right-drag) can otherwise push
+  // the orbit target away from the house center with no way back — clamp it
+  // to a small radius so the camera always has something to orbit around
+  controls.addEventListener('change', ()=>{
+    const MAX_TARGET_DRIFT = 3;
+    if (controls.target.length() > MAX_TARGET_DRIFT) controls.target.clampLength(0, MAX_TARGET_DRIFT);
+  });
 
   // dollhouse-cutaway wall visibility: hide whichever exterior wall(s) sit
   // between the camera and the rooms, based purely on the camera's horizontal
@@ -2109,6 +2181,11 @@ async function initScene(){
     labelRenderer.setSize(container.clientWidth, container.clientHeight);
   }
   window.addEventListener('resize', onResize);
+  // container.clientWidth/clientHeight can still reflect the pre-rotation
+  // layout for ~100-300ms after orientationchange fires on some mobile
+  // browsers, especially now that CSS also swaps row/column layout at the
+  // same breakpoint — a short delay lets layout settle first
+  window.addEventListener('orientationchange', ()=>setTimeout(onResize, 200));
 
   // ══════════════════════════════════════════════════════════════════════
   // PHASE B2 — click-to-interact. Raycasts against the same appliance

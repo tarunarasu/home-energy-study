@@ -22,7 +22,8 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
 #scene-status{position:absolute;top:8px;left:12px;font-size:11px;color:rgba(255,255,255,0.4);font-family:'Courier New',monospace;pointer-events:none}
 #css2d-layer{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
 .room-label{font-size:16px;font-weight:600;color:rgba(255,255,255,0.55);text-transform:uppercase;letter-spacing:0.5px;pointer-events:none;white-space:nowrap}
-.appliance-label{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:#fff;background:rgba(15,23,42,0.72);border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:4px 10px 4px 6px;pointer-events:none;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.35)}
+.appliance-label{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:#fff;background:rgba(15,23,42,0.72);border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:4px 10px 4px 6px;pointer-events:auto;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.35)}
+.appliance-label:active{background:rgba(34,197,94,0.55)}
 .appliance-label-emoji{font-size:15px;line-height:1}
 #need-alerts-layer{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
 .need-alert{position:absolute;transform:translate(-50%,-100%);font-size:28px;line-height:1;display:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,0.7));animation:need-bob 1.4s ease-in-out infinite}
@@ -175,6 +176,7 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
 .game-btn-secondary{font-family:'Fredoka',sans-serif;background:transparent;color:rgba(255,255,255,0.55);border:none;padding:13px 18px;min-height:44px;font-size:15px;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px;margin:4px;display:block}
 .game-btn-secondary:hover{color:rgba(255,255,255,0.8)}
 .game-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #15803d}
+#panel-toggle,#panel-close{display:none}
 #rotate-hint{display:none;position:fixed;inset:0;z-index:5000;background:#0a0f1e;color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px;font-family:'Fredoka',sans-serif}
 .rotate-icon{font-size:56px;animation:rotHint 2.2s ease-in-out infinite}
 .rotate-title{font-size:24px;font-weight:600}
@@ -182,7 +184,6 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
 @keyframes rotHint{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 @media (orientation: portrait) and (max-width: 540px){#rotate-hint{display:flex}}
 /* small phones held sideways (iPhone SE etc.) */
-@media (orientation: landscape) and (max-height: 520px) and (max-width: 720px){#control-panel{width:200px !important}}
 @media (orientation: landscape) and (max-height: 400px){#start-screen .overlay-emoji{display:none}.house-chip{min-height:32px;padding:4px 8px}.house-pick-note{display:none}}
 /* start buttons stay disabled until the 3D house (and the tutorial) has loaded */
 .game-btn:disabled{background:#334155;color:#cbd5e1;box-shadow:none;cursor:wait;transform:none;font-size:18px}
@@ -298,7 +299,14 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
   /* scene and side panel share the screen height; the panel scrolls on its own */
   #scene-container{flex:1 1 auto;min-width:0;height:calc(100vh - 74px)} /* flex:1 again — the <768px phone block sets flex:none, which collapsed the scene on small phones */
   #scene-container{height:calc(100dvh - 74px)}
-  #control-panel{width:250px;height:calc(100vh - 74px);height:calc(100dvh - 74px);overflow-y:auto;padding:12px;gap:8px}
+  /* side panel = slide-in drawer, so the house gets the full width */
+  #control-panel{position:fixed;top:64px;right:8px;bottom:8px;width:min(300px,46vw) !important;height:auto;overflow-y:auto;padding:12px;gap:8px;z-index:60;transform:translateX(calc(100% + 20px));transition:transform .22s ease;box-shadow:-10px 0 30px rgba(0,0,0,0.55)}
+  body.panel-open #control-panel{transform:none}
+  #panel-toggle{display:inline-flex;font-size:18px}
+  #panel-close{display:block;align-self:flex-end;min-height:36px !important;padding:4px 12px !important;font-size:14px !important}
+  #game-title .note{display:none}
+  #panel-close{order:-2}
+  #control-panel > [id^="panel-"]:not(#panel-close):not(#panel-placeholder){order:-1} /* the tapped appliance's controls first */
   #control-panel button{padding:8px 12px;min-height:40px;font-size:14px}
   /* overlays fit a ~390px-tall screen */
   .game-overlay{padding:8px}
@@ -440,6 +448,7 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
   </div>
   <div class="hud-stat"><span class="hud-label" id="hud-metric-label">Cost so far</span><span class="hud-value" id="hud-metric-value">$0.00</span></div>
   <div class="hud-speed">
+<button id="panel-toggle" class="hud-speed-btn" title="Rates, costs and controls">☰</button>
     <button id="btn-mute" class="hud-speed-btn" title="Mute/unmute music">🔊</button>
     <button id="btn-voice-mute" class="hud-speed-btn" title="Mute/unmute Remy's voice">🗣️</button>
     <button id="btn-pause" class="hud-speed-btn">Pause</button>
@@ -498,6 +507,7 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
     </div>
   </div>
   <div id="control-panel">
+    <button id="panel-close" type="button">✕ Close</button>
     <div id="game-title">
       <h1>Home Energy Study</h1>
       <div class="note">Keep comfort high without letting costs pile up. Click a glowing appliance to adjust it, or click the floor to walk Remy there — check the rate strip below to see when electricity is cheap.</div>
@@ -1645,9 +1655,9 @@ async function initScene(){
   const BASE_ASPECT_PORTRAIT = 1.05;
   function fitCameraFov(){
     let a = camera.aspect, base = PORTRAIT_START ? BASE_ASPECT_PORTRAIT : BASE_ASPECT;
-    camera.fov = a >= base ? (a > 1.8 ? 52 : BASE_FOV) // very wide + short (phone held sideways): zoom out a little so the whole house fits top to bottom
+    camera.fov = a >= base ? (a > 1.8 ? 47 : BASE_FOV) // very wide + short (phone held sideways): zoom out a touch so the whole house fits top to bottom
       : Math.min(78, 2*THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(BASE_FOV/2))*base/a)));
-    if(container.clientHeight < 360) camera.fov = Math.max(camera.fov, 52); // short phone-landscape view: zoom out so the car/driveway stay in frame
+    if(container.clientHeight < 360 && a < 1.8) camera.fov = Math.max(camera.fov, 52); // short AND narrow view: zoom out so the car/driveway stay in frame
   }
   fitCameraFov(); camera.updateProjectionMatrix();
   camera.position.set(11.5, 22, 9); // steep-ish overhead angle so the 4-room grid reads without orbiting — shifted a little east (with the orbit target below) so the driveway/car beside the front door is in view too
@@ -2061,7 +2071,7 @@ async function initScene(){
     // object is skipped by the raycaster entirely.
     const hitBox = new THREE.Box3().setFromObject(obj);
     const hitSize = hitBox.getSize(new THREE.Vector3());
-    const HIT_PAD = 0.35;
+    const HIT_PAD = (window.matchMedia && matchMedia('(pointer: coarse)').matches) ? 0.7 : 0.35; // fingers need a bigger target than a mouse
     const hit = new THREE.Mesh(
       new THREE.BoxGeometry(hitSize.x + HIT_PAD*2, hitSize.y + HIT_PAD*2, hitSize.z + HIT_PAD*2),
       new THREE.MeshBasicMaterial({ transparent:true, opacity:0, depthWrite:false })
@@ -2076,6 +2086,7 @@ async function initScene(){
       const div = document.createElement('div');
       div.className = 'appliance-label';
       div.innerHTML = `<span class="appliance-label-emoji">${info.emoji}</span><span>${info.name}</span>`;
+      div.addEventListener('click', (e)=>{ e.stopPropagation(); onApplianceTap(id); }); // the label pill is a much easier tap target than the 3D object
       const label = new CSS2DObject(div);
       // anchor just above the object's own geometry, computed from its
       // world bounding box (already fully positioned/scaled at this point
@@ -2335,6 +2346,11 @@ async function initScene(){
     let model = gltf.scene;
     let wheelNodes = {};
     model.traverse(o=>{ let m=o.name && o.name.match(/wheel_(FL|FR|RL|RR)$/); if(m) wheelNodes[m[1]] = o; });
+    // the model's glass is fully transparent (alpha 0) and the interior was
+    // stripped to keep the file small, so give the windows a dark tint — reads
+    // as real car glass and hides the empty cabin
+    const tintedGlass = new THREE.MeshStandardMaterial({color:0x1b2430, roughness:0.08, metalness:0.6, transparent:true, opacity:0.88, side:THREE.DoubleSide});
+    model.traverse(o=>{ if(o.isMesh && o.material && /glass/i.test(o.material.name||'')) o.material = tintedGlass; });
     model.updateMatrixWorld(true);
     const centerOf = o=>new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
     let wc = {}; for(const k in wheelNodes) wc[k] = centerOf(wheelNodes[k]);
@@ -2944,6 +2960,19 @@ async function initScene(){
     }
     renderer.domElement.style.cursor = id ? 'pointer' : 'default';
   });
+  // one path for tapping an appliance — from the 3D object or from its label pill
+  function onApplianceTap(id){
+    if(justDragged || state.sleeping || state.work.away || remyInCar) return;
+    if(!applianceMeshes.some(m=>m.userData.applianceId===id)) return; // not in this household
+    if(avatar){
+      // send Remy walking over first — its panel opens on arrival
+      // (see the pendingApplianceId check in updateAvatar), not immediately.
+      pendingApplianceId = id;
+      moveAvatarTo(id==='car' ? CAR_DOOR_SPOT : id==='bus' ? BUS_SPOT : id==='ev' ? CHARGER_SPOT : appliances[id].position);
+    } else {
+      selectAppliance(id); // arrange mode: no avatar to walk, open immediately
+    }
+  }
   let justDragged = false; // set by arrange mode below, so a drag-release doesn't also trigger a click
   renderer.domElement.addEventListener('click', (evt)=>{
     if(justDragged) return;
@@ -2951,17 +2980,8 @@ async function initScene(){
     if(state.work.away || remyInCar) return; // Remy's at work: nobody home to do anything
     updatePointerNDC(evt);
     let id = raycastAppliance();
-    if(id){
-      if(avatar){
-        // send the rabbit walking over first — its panel opens on arrival
-        // (see the pendingApplianceId check in updateAvatar), not immediately.
-        pendingApplianceId = id;
-        moveAvatarTo(id==='car' ? CAR_DOOR_SPOT : id==='bus' ? BUS_SPOT : id==='ev' ? CHARGER_SPOT : appliances[id].position);
-      } else {
-        selectAppliance(id); // arrange mode: no avatar to walk, open immediately
-      }
-      return;
-    }
+    if(id){ onApplianceTap(id); return; }
+    if(isPhoneLandscape() && document.body.classList.contains('panel-open')){ setPanelOpen(false); } // tapping the house closes the phone drawer
     pendingApplianceId = null; // clicking the floor cancels any pending walk-to-device order
     let floorPoint = raycastFloor();
     if(floorPoint){
@@ -3229,7 +3249,14 @@ async function initScene(){
   }
 
   const PANEL_IDS = ['thermostat','hotwater','dishwasher','laundry','lights','ev'];
+  // phones held sideways: the side panel is a slide-in drawer over the house
+  const PHONE_LANDSCAPE_MQ = window.matchMedia ? window.matchMedia('(orientation: landscape) and (max-height: 520px)') : null;
+  function isPhoneLandscape(){ return !!(PHONE_LANDSCAPE_MQ && PHONE_LANDSCAPE_MQ.matches); }
+  function setPanelOpen(open){ document.body.classList.toggle('panel-open', !!open); }
+  document.getElementById('panel-toggle').addEventListener('click', ()=>setPanelOpen(!document.body.classList.contains('panel-open')));
+  document.getElementById('panel-close').addEventListener('click', ()=>setPanelOpen(false));
   function selectAppliance(id){
+    if(isPhoneLandscape()) setPanelOpen(true);
     if(selectedId) setApplianceHighlight(appliances[selectedId], 0);
     selectedId = id;
     setApplianceHighlight(appliances[id], 0.35);
@@ -3753,6 +3780,12 @@ async function initScene(){
       playTutorialVoice(TUTORIAL_MOVE_VOICE);
     } else if(currentTutorialUiStep()){
       let step = currentTutorialUiStep();
+      if(isPhoneLandscape()){
+        let tEl = document.getElementById(step.targetEl);
+        let inPanel = !!(tEl && tEl.closest('#control-panel'));
+        setPanelOpen(inPanel);
+        if(inPanel) setTimeout(()=>tEl.scrollIntoView({ block:'center' }), 250);
+      }
       tutEmojiEl.textContent = step.emoji;
       tutTitleEl.textContent = step.title;
       tutTextEl.textContent = step.text;
@@ -3765,10 +3798,12 @@ async function initScene(){
       tutStepCard.style.display = 'none';
       tutPointerEl.style.display = 'none';
       document.getElementById('tutorial-outro').style.display = 'flex';
+      setPanelOpen(false);
     }
   }
   function advanceTutorial(){
     let prevId = currentTutorialDeviceId();
+    if(prevId && isPhoneLandscape()) setTimeout(()=>setPanelOpen(false), 700); // let them see the change, then uncover the house for the next step
     if(prevId) setApplianceHighlight(appliances[prevId], 0); // clear the pulsing glow before moving on
     tutorialStepIndex++;
     showTutorialStep();
@@ -4060,8 +4095,9 @@ async function initScene(){
     // regardless of game time, so nothing is ever hard to see while dragging
     let hod = ARRANGE_MODE ? 12 : state.gameTime % 24;
     let daylight = Math.max(0, Math.cos((hod-12)/12*Math.PI)); // 1 at noon, 0 by ~6am/6pm, clamped through night
-    sun.intensity = 0.15 + daylight*sunBaseIntensity;
-    fill.intensity = 0.25 + daylight*fillBaseIntensity;
+    let nightLift = isPhoneLandscape() ? 0.25 : 0; // small phone screens: keep the house readable at night
+    sun.intensity = 0.15 + nightLift + daylight*sunBaseIntensity;
+    fill.intensity = 0.25 + nightLift + daylight*fillBaseIntensity;
     let bg = 0.04 + daylight*0.5;
     scene.background.setRGB(bg, bg*1.1, bg*1.6);
 

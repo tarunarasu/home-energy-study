@@ -175,6 +175,15 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
 .game-btn-secondary{font-family:'Fredoka',sans-serif;background:transparent;color:rgba(255,255,255,0.55);border:none;padding:13px 18px;min-height:44px;font-size:15px;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px;margin:4px;display:block}
 .game-btn-secondary:hover{color:rgba(255,255,255,0.8)}
 .game-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #15803d}
+#rotate-hint{display:none;position:fixed;inset:0;z-index:5000;background:#0a0f1e;color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px;font-family:'Fredoka',sans-serif}
+.rotate-icon{font-size:56px;animation:rotHint 2.2s ease-in-out infinite}
+.rotate-title{font-size:24px;font-weight:600}
+.rotate-text{font-size:15px;color:rgba(255,255,255,0.65);max-width:280px;line-height:1.45}
+@keyframes rotHint{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media (orientation: portrait) and (max-width: 540px){#rotate-hint{display:flex}}
+/* small phones held sideways (iPhone SE etc.) */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 720px){#control-panel{width:200px !important}}
+@media (orientation: landscape) and (max-height: 400px){#start-screen .overlay-emoji{display:none}.house-chip{min-height:32px;padding:4px 8px}.house-pick-note{display:none}}
 /* start buttons stay disabled until the 3D house (and the tutorial) has loaded */
 .game-btn:disabled{background:#334155;color:#cbd5e1;box-shadow:none;cursor:wait;transform:none;font-size:18px}
 .game-btn-secondary:disabled{visibility:hidden}
@@ -273,17 +282,59 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
    overlap case (a 768-900px-wide but short landscape phone also matches the
    tablet width range) — genuinely short+landscape should always get this
    phone-specific sizing, not the tablet's. */
-@media (max-width: 900px) and (orientation: landscape) and (max-height: 520px){
+@media (orientation: landscape) and (max-height: 520px){
   #game-layout{flex-direction:row}
   #scene-container{height:calc(100vh - 110px)}
   #scene-container{height:calc(100dvh - 110px)}
   #control-panel{width:230px}
   /* keep the HUD to one row so the 3D view gets the height */
-  body{padding:6px 10px}
-  #hud-bar{gap:10px;padding:6px 12px;margin-bottom:6px}
+  body{padding:6px 10px;padding-left:max(10px, env(safe-area-inset-left));padding-right:max(10px, env(safe-area-inset-right))}
+  #hud-bar{gap:10px;padding:5px 12px;margin-bottom:6px;flex-wrap:nowrap}
+  .hud-label{font-size:10px}
   .hud-value{font-size:16px}
-  .hud-speed{gap:2px}
-  .hud-speed-btn{padding:8px 8px;min-width:34px}
+  .hud-speed{gap:2px;padding:2px}
+  .hud-speed-btn{padding:6px 8px;min-width:34px;min-height:36px}
+  #game-layout{gap:8px}
+  /* scene and side panel share the screen height; the panel scrolls on its own */
+  #scene-container{flex:1 1 auto;min-width:0;height:calc(100vh - 74px)} /* flex:1 again — the <768px phone block sets flex:none, which collapsed the scene on small phones */
+  #scene-container{height:calc(100dvh - 74px)}
+  #control-panel{width:250px;height:calc(100vh - 74px);height:calc(100dvh - 74px);overflow-y:auto;padding:12px;gap:8px}
+  #control-panel button{padding:8px 12px;min-height:40px;font-size:14px}
+  /* overlays fit a ~390px-tall screen */
+  .game-overlay{padding:8px}
+  .overlay-card{padding:16px 20px;max-height:96vh;max-height:96dvh}
+  .overlay-emoji{font-size:34px;margin-bottom:4px}
+  .overlay-title{font-size:24px;margin-bottom:6px}
+  .overlay-subtitle{font-size:14px;line-height:1.45;margin-bottom:12px}
+  .game-btn{padding:10px 26px;font-size:18px}
+  #start-screen .overlay-card{max-width:860px;display:grid;grid-template-columns:1fr 1.1fr;gap:22px;align-items:center}
+  #start-screen .start-intro .overlay-subtitle{font-size:13px;margin-bottom:0}
+  #start-screen .start-actions{display:flex;flex-direction:column;align-items:center}
+  .house-pick{margin:0 0 10px;width:100%}
+  .house-pick-title{font-size:14px;margin-bottom:6px}
+  .house-pick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .house-chip{font-size:12.5px;padding:6px 8px;gap:6px;min-height:36px}
+  .house-pick-note{font-size:11px;margin-top:5px}
+  .leave-card{padding:14px 18px 0}
+  /* keep "Leave for work" / "Not yet" visible while the rows scroll */
+  .leave-actions{position:sticky;bottom:0;background:linear-gradient(180deg,rgba(16,24,39,0.85),#101827 40%);padding:8px 0 10px;margin-top:6px;display:flex;align-items:center;gap:8px;z-index:2}
+  .leave-actions .game-btn{margin:0}
+  .leave-actions .game-btn-secondary{display:inline-block;margin:0}
+  .leave-title{font-size:22px}
+  .leave-subtitle{font-size:13px}
+  /* Remy's tutorial / alert cards: smaller so they don't cover the house */
+  .remy-figure-xl{height:70px}
+  .remy-figure-lg{height:60px}
+  /* tutorial card: a wide, short strip across the top instead of a tall box over the house */
+  #tutorial-step-card{top:6px;width:88%}
+  .tut-card-body{padding:6px 14px;max-width:none;width:100%}
+  .tut-guide-name,.tut-emoji{display:none}
+  .tut-title{font-size:15px;margin-bottom:2px}
+  .tut-text{font-size:12.5px;line-height:1.35}
+  .tut-progress{font-size:10px;margin-top:3px}
+  .tut-dismiss-btn{margin-top:5px;padding:5px 16px}
+  #scene-status{display:none}
+  #dr-event-screen{top:6px}
 }
 </style>
 
@@ -300,9 +351,12 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
 
 <div class="game-overlay" id="start-screen">
   <div class="overlay-card">
+    <div class="start-intro">
     <div class="overlay-emoji">🏡</div>
     <div class="overlay-title">Home Energy Study</div>
     <div class="overlay-subtitle">You're moving in for 3 days. Everything you run — the thermostat, hot water, dishwasher, laundry, lights — costs money, and electricity is cheapest overnight and priciest in the early evening. Run things whenever you like and comfort stays high, but costs add up fast. Let things wait for cheaper hours and you'll save money, but comfort may dip. Your job is finding the right balance. First, let's meet Remy and try everything together!</div>
+    </div>
+    <div class="start-actions">
     <div class="house-pick" id="house-pick">
       <div class="house-pick-title">Which of these does your home have?</div>
       <div class="house-pick-grid">
@@ -317,8 +371,9 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
       </div>
       <div class="house-pick-note">Untick anything you don't have and it's left out of the house. No car? Remy takes the bus to work.</div>
     </div>
-    <button class="game-btn" id="start-btn" disabled>Loading the house…</button>
+    <button class="game-btn" id="start-btn" disabled>Loading the house… (up to a minute)</button>
     <button class="game-btn-secondary" id="skip-tutorial-btn" disabled>Skip tutorial</button>
+    </div>
   </div>
 </div>
 
@@ -369,6 +424,7 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
 </div>
 
 <!-- "Happy Adventure (Loop)" by TinyWorlds, CC0 (public domain) — https://opengameart.org/content/happy-adventure-loop -->
+<div id="rotate-hint"><div class="rotate-icon">📱↻</div><div class="rotate-title">Turn your phone sideways</div><div class="rotate-text">This game is played in landscape. The game is paused until you rotate.</div></div>
 <audio id="bg-music" loop preload="auto" src="UI_Assets/Sounds/happy-adventure-loop.mp3"></audio>
 <audio id="tutorial-voice" preload="auto"></audio>
 
@@ -1271,6 +1327,23 @@ let gameStarted = new URLSearchParams(window.location.search).get('arrange') ===
 let endScreenShown = false;
 if(gameStarted) document.getElementById('start-screen').style.display = 'none';
 
+// ── Portrait phones get a "turn sideways" screen (CSS #rotate-hint); pause the
+// game while it's up so no time passes unseen, and resume on rotate.
+(function(){
+  let mq; try{ mq = window.matchMedia('(orientation: portrait) and (max-width: 540px)'); }catch(e){ return; }
+  let pausedByRotate = false;
+  function onChange(){
+    if(mq.matches){
+      if(!state.paused && !state.done && !state.gameOver){ state.paused = true; pausedByRotate = true; logEvent('participant_adjustment','pause',{reason:'rotate_to_portrait'}); }
+    } else if(pausedByRotate){
+      pausedByRotate = false; state.paused = false; logEvent('participant_adjustment','resume',{reason:'rotate_to_landscape'});
+    }
+    if(window.updateSpeedButtons) window.updateSpeedButtons(state.paused ? 0 : state.speedMultiplier);
+  }
+  if(mq.addEventListener) mq.addEventListener('change', onChange); else if(mq.addListener) mq.addListener(onChange);
+  setInterval(()=>{ if(mq.matches && !state.paused && !state.done && !state.gameOver) onChange(); }, 1000); // catches a game started while still upright
+})();
+
 // ── Which appliances this household has — read from the start-screen
 // checklist when the player starts (either button). Absent appliances use no
 // power, have no comfort score, and are removed from the 3D house
@@ -1547,12 +1620,6 @@ if(!window.WebGLRenderingContext){
   statusEl.textContent = 'WebGL not supported in this browser — 3D room cannot render.';
 } else {
   // show download progress on the (disabled) start button while the house loads
-  let loadPct = 0; // files are queued as loading goes, so the raw ratio can dip — only ever count up
-  THREE.DefaultLoadingManager.onProgress = (url, loaded, total)=>{
-    let b = document.getElementById('start-btn');
-    loadPct = Math.max(loadPct, Math.min(99, Math.round(100*loaded/Math.max(total, 40))));
-    if(b && b.disabled) b.textContent = 'Loading the house… ' + loadPct + '%';
-  };
   initScene().catch(err=>{
     let b = document.getElementById('start-btn');
     if(b){ b.textContent = "Couldn't load — please refresh the page"; }
@@ -1574,12 +1641,13 @@ async function initScene(){
   const BASE_FOV = 45, BASE_ASPECT = 1.35;
   // portrait phones: start with the camera swung round to the east, so the
   // house + driveway (which run east-west) line up with the tall screen
-  const PORTRAIT_START = container.clientWidth < container.clientHeight;
+  const PORTRAIT_START = container.clientWidth < container.clientHeight && window.innerWidth > 540; // tablets held upright (phones are asked to rotate)
   const BASE_ASPECT_PORTRAIT = 1.05;
   function fitCameraFov(){
     let a = camera.aspect, base = PORTRAIT_START ? BASE_ASPECT_PORTRAIT : BASE_ASPECT;
-    camera.fov = a >= base ? BASE_FOV
+    camera.fov = a >= base ? (a > 1.8 ? 52 : BASE_FOV) // very wide + short (phone held sideways): zoom out a little so the whole house fits top to bottom
       : Math.min(78, 2*THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(BASE_FOV/2))*base/a)));
+    if(container.clientHeight < 360) camera.fov = Math.max(camera.fov, 52); // short phone-landscape view: zoom out so the car/driveway stay in frame
   }
   fitCameraFov(); camera.updateProjectionMatrix();
   camera.position.set(11.5, 22, 9); // steep-ish overhead angle so the 4-room grid reads without orbiting — shifted a little east (with the orbit target below) so the driveway/car beside the front door is in view too
@@ -3168,12 +3236,9 @@ async function initScene(){
     document.getElementById('panel-placeholder').style.display = 'none';
     PANEL_IDS.forEach(pid=>{ document.getElementById('panel-'+pid).style.display = (pid===id)?'block':'none'; });
     refreshPanel(id);
-    // phones: the panel sits below the 3D view — scroll just enough to bring it on screen
+    // phones: the panel can be below the 3D view or scrolled out of the side panel
     let panelEl = document.getElementById('panel-'+id);
-    if(panelEl && window.innerWidth < 768){
-      let r = panelEl.getBoundingClientRect();
-      if(r.bottom > window.innerHeight || r.top < 0) panelEl.scrollIntoView({ behavior:'smooth', block:'nearest' });
-    }
+    if(panelEl) panelEl.scrollIntoView({ behavior:'smooth', block:'nearest' }); // no-op when already visible; brings it on screen on phones (page or side-panel scroll)
   }
   function refreshPanel(id){
     if(id==='thermostat'){

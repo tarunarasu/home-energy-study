@@ -32,11 +32,11 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
    clickable underneath, since each step needs the real device interaction
    to happen) plus a bouncing pointer projected onto whichever device is
    the current step's target ── */
-/* Sparky stands OUTSIDE the card, to its right — not inside it — on every
+/* Remy stands OUTSIDE the card, to its right — not inside it — on every
    notice he appears on (tutorial, DR modal, live toast). The outer element
    is just a positioning flex row (no background of its own); the actual
    card chrome (gradient/border/padding) lives on .tut-card-body, sized to
-   content, with Sparky as a sibling beside it. */
+   content, with Remy as a sibling beside it. */
 #tutorial-step-card{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:12px;pointer-events:none}
 .tut-card-body{background:linear-gradient(180deg,#1c2a4a,#101827);border:2px solid rgba(74,222,128,0.55);border-radius:18px;padding:14px 26px;max-width:min(88%,420px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.5)}
 /* Same compact in-scene card look as the tutorial, not the heavy full-screen
@@ -44,14 +44,14 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
    since this one should actually hold focus while the sim is paused. */
 #dr-event-screen{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:21;display:flex;align-items:center;gap:12px;pointer-events:auto}
 .dr-card-body{background:linear-gradient(180deg,#1c2a4a,#101827);border:2px solid rgba(147,197,253,0.6);border-radius:18px;padding:16px 26px;max-width:min(88%,380px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.5)}
-/* Sparky's figure — a real illustrated character (UI_Assets/Sparky/sparky.png,
-   transparent cutout), used everywhere Sparky appears: the tutorial card,
+/* Remy's figure — a portrait rendered from the 3D Remy model (UI_Assets/Remy/remy.png,
+   transparent cutout), used everywhere Remy appears: the tutorial card,
    notification toasts, and the DR event modal. No frame/background — it's
    a real character cutout, shown at full size with just a drop-shadow for
    depth, standing beside the card rather than boxed inside it. */
-.sparky-figure{display:block;flex-shrink:0;pointer-events:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,0.5))}
-.sparky-figure-lg{height:110px}
-.sparky-figure-xl{height:150px}
+.remy-figure{display:block;flex-shrink:0;pointer-events:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,0.5))}
+.remy-figure-lg{height:110px}
+.remy-figure-xl{height:150px}
 .tut-guide-name{font-size:12px;font-weight:700;color:#fbbf24;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
 .tut-emoji{font-size:30px;margin-bottom:2px}
 .tut-title{font-size:21px;font-weight:600;color:#fff;margin-bottom:4px}
@@ -61,29 +61,35 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
 .tut-dismiss-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #15803d}
 #tutorial-pointer{position:absolute;transform:translate(-50%,-100%);font-size:38px;line-height:1;display:none;pointer-events:none;animation:need-bob 1s ease-in-out infinite;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.6));z-index:19}
 
-/* ── Sparky's live-game notification toasts — DR events, rate-tier changes,
+/* ── Remy's live-game notification toasts — DR events, rate-tier changes,
    overdue-device reminders. Deliberately opposite corner from the tutorial
    card (top-center) so the two never visually collide; non-blocking
    (pointer-events:none) since they're meant to be glanced at, not acted on.
-   Sparky stands on the right, taller than the bubble so he visibly rises
+   Remy stands on the right, taller than the bubble so he visibly rises
    outside it (above and below) rather than being boxed in with the text —
    center-aligned against the shorter bubble. His position here is a fixed
    top-right corner for now, but the toast/bubble/figure are one
-   self-contained unit so where Sparky anchors can be changed later (e.g.
+   self-contained unit so where Remy anchors can be changed later (e.g.
    per notification type) without touching the bubble styling. */
-#sparky-toast{position:absolute;top:14px;right:14px;z-index:25;display:flex;align-items:center;gap:0;pointer-events:none;opacity:0;transform:translateX(16px);transition:opacity .25s ease, transform .25s ease}
-#sparky-toast.show{opacity:1;transform:translateX(0)}
-.sparky-toast-bubble{position:relative;background:linear-gradient(180deg,#1c2a4a,#101827);border:2px solid var(--sparky-accent,#fbbf24);border-radius:18px;padding:12px 18px;max-width:260px;box-shadow:0 10px 26px rgba(0,0,0,0.5);margin-right:14px}
-.sparky-toast-bubble::before{content:"";position:absolute;top:50%;right:-13px;transform:translateY(-50%);width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:13px solid var(--sparky-accent,#fbbf24)}
-.sparky-toast-bubble::after{content:"";position:absolute;top:50%;right:-9.5px;transform:translateY(-50%);width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:10px solid #101827}
-.sparky-toast-name{font-size:10px;font-weight:700;color:#fbbf24;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px}
-.sparky-toast-title{font-size:14px;font-weight:700;color:#fff;margin-bottom:3px}
-.sparky-toast-text{font-size:13px;color:rgba(255,255,255,0.75);line-height:1.4}
+#remy-toast{position:absolute;top:14px;right:14px;z-index:25;display:flex;align-items:center;gap:0;pointer-events:none;opacity:0;transform:translateX(16px);transition:opacity .25s ease, transform .25s ease}
+#remy-toast.show{opacity:1;transform:translateX(0)}
+.remy-toast-bubble{position:relative;background:linear-gradient(180deg,#1c2a4a,#101827);border:2px solid var(--remy-accent,#fbbf24);border-radius:18px;padding:12px 18px;max-width:260px;box-shadow:0 10px 26px rgba(0,0,0,0.5);margin-right:14px}
+.remy-toast-bubble::before{content:"";position:absolute;top:50%;right:-13px;transform:translateY(-50%);width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:13px solid var(--remy-accent,#fbbf24)}
+.remy-toast-bubble::after{content:"";position:absolute;top:50%;right:-9.5px;transform:translateY(-50%);width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:10px solid #101827}
+.remy-toast-name{font-size:10px;font-weight:700;color:#fbbf24;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px}
+.remy-toast-title{font-size:14px;font-weight:700;color:#fff;margin-bottom:3px}
+.remy-toast-text{font-size:13px;color:rgba(255,255,255,0.75);line-height:1.4}
 
 #control-panel{width:330px;flex-shrink:0;background:#1e293b;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:10px}
 #panel-placeholder{font-size:17px;color:rgba(255,255,255,0.45);line-height:1.5}
 .panel-section{display:none}
 .panel-title{font-size:20px;font-weight:600;color:#fff;margin-bottom:12px}
+.ev-battery{position:relative;height:26px;border-radius:8px;background:rgba(255,255,255,0.08);overflow:hidden;margin-bottom:12px}
+.ev-battery-fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#22c55e,#4ade80);transition:width .3s}
+#evBatteryText{position:relative;display:block;text-align:center;line-height:26px;font-size:14px;font-weight:700;color:#fff}
+.ev-mode-btns{display:flex;flex-direction:column;gap:6px}
+.ev-mode-btns button{text-align:left}
+.ev-mode-btns button.active{outline:2px solid #4ade80;background:rgba(74,222,128,0.18)}
 .panel-readout{font-size:16px;color:rgba(255,255,255,0.55);margin-top:10px;line-height:1.5}
 #control-panel input[type=range]{width:100%}
 #control-panel button{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);color:#e2e8f0;padding:13px 16px;min-height:44px;border-radius:10px;font-size:16px;font-weight:500;cursor:pointer}
@@ -130,6 +136,32 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
 .game-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(30,41,59,0.97),rgba(6,9,18,0.99));padding:24px}
 .overlay-card{position:relative;background:linear-gradient(180deg,#1c2a4a,#101827);border:1px solid rgba(255,255,255,0.12);border-radius:26px;padding:38px 42px;max-width:520px;width:100%;box-shadow:0 24px 70px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.08);text-align:center;max-height:88vh;overflow-y:auto}
 .overlay-emoji{font-size:68px;margin-bottom:12px;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.35))}
+.leave-card{max-width:760px;max-height:92vh;overflow-y:auto;padding:26px 30px;text-align:left}
+.leave-title{font-size:28px}
+.leave-subtitle{font-size:15px;margin-bottom:14px}
+.lp{display:inline-block;padding:1px 8px;border-radius:6px;font-size:13px;color:#0b1220;font-weight:600}
+.lp-super{background:#38bdf8}.lp-off{background:#94a3b8}.lp-peak{background:#f87171}
+.leave-row{border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:rgba(255,255,255,0.03)}
+.leave-row-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.leave-row-name{font-size:16px;font-weight:700;color:#fff;min-width:130px}
+.leave-opt{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+.leave-opt.active{background:#22c55e;border-color:#22c55e;color:#052e12;font-weight:700}
+.house-pick{margin:-8px 0 22px;text-align:left}
+.house-pick-title{font-size:16px;font-weight:700;color:#fff;margin-bottom:10px;text-align:center}
+.house-pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.house-chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:8px 10px;color:#fff;font-size:14px;cursor:pointer;user-select:none;line-height:1.2}
+.house-chip:has(input:checked){border-color:#22c55e;background:rgba(34,197,94,0.12)}
+.house-chip input{accent-color:#22c55e;width:18px;height:18px;margin:0;flex:none}
+.house-chip.locked{opacity:0.6;cursor:default}
+.house-pick-note{font-size:12px;color:rgba(255,255,255,0.5);margin-top:8px;text-align:center;line-height:1.4}
+.leave-detail{margin-top:10px;font-size:13px;color:rgba(255,255,255,0.75)}
+.hour-strip{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:6px 0}
+.hour-btn{border:2px solid transparent;border-radius:6px;padding:5px 0;font-size:11px;font-weight:700;color:#0b1220;cursor:pointer;line-height:1.1}
+.hour-btn.sel{border-color:#fff;box-shadow:0 0 0 2px #22c55e}
+.hour-btn.work{text-decoration:underline}
+.leave-note{font-size:13px;color:#fbbf24;margin-top:4px}
+.leave-actions{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+@media (max-width:640px){.hour-strip{grid-template-columns:repeat(8,1fr)}.leave-card{padding:18px 14px}.hour-btn{min-height:36px}.leave-title{font-size:26px}.leave-subtitle{font-size:14px}.leave-opt{min-height:36px}}
 .overlay-title{font-size:40px;font-weight:600;color:#fff;margin-bottom:12px;letter-spacing:0.2px}
 .overlay-subtitle{font-size:18px;color:rgba(255,255,255,0.65);line-height:1.55;margin-bottom:24px}
 #fireworks-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -188,7 +220,7 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
   #scene-container{flex:none;height:clamp(320px, 58dvh, 520px)} /* progressive enhancement — ignored where dvh is unsupported */
   #control-panel{width:100%}
 
-  /* Sparky's character image sits beside the tutorial/DR/toast cards in a
+  /* Remy's character image sits beside the tutorial/DR/toast cards in a
      shrink-wrapped flex row with no width cap of its own — at phone widths
      his full-size (150px tall) image was eating most of the available
      space, squeezing the text column down to an unreadably narrow, tall
@@ -203,8 +235,25 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
   #tutorial-step-card, #dr-event-screen{width:94%}
   .tut-card-body{max-width:min(76%,420px)}
   .dr-card-body{max-width:min(76%,380px)}
-  .sparky-figure-xl{height:80px}
-  .sparky-figure-lg{height:70px}
+  .remy-figure-xl{height:80px}
+  .remy-figure-lg{height:70px}
+
+  /* start screen: shorter intro text + 2-column appliance checklist so the
+     start button isn't buried below a long scroll */
+  .overlay-card{padding:24px 18px}
+  .game-overlay{padding:12px}
+  #start-screen .overlay-emoji{font-size:40px;margin-bottom:4px}
+  #start-screen .overlay-title{font-size:26px}
+  #start-screen .overlay-subtitle{font-size:14px;line-height:1.45;margin-bottom:18px}
+  .house-pick{margin:-4px 0 16px}
+  .house-pick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .house-chip{font-size:12.5px;padding:8px 8px;gap:6px;min-height:44px}
+  .house-chip input{width:16px;height:16px}
+  /* comfort tooltip opens leftward — the comfort stat sits at the right on phones, and the (invisible) tooltip was widening the page into a sideways scroll */
+  .comfort-tooltip{left:auto;right:0}
+  /* "Remy is at work" bar: wrap instead of running off the screen */
+  #work-overlay, #sleep-overlay{width:calc(100% - 24px)}
+  #work-overlay > div, #sleep-overlay > div{white-space:normal !important;font-size:13px !important}
 }
 
 /* tablet — desktop row layout still works, just reclaim some width/height
@@ -226,6 +275,12 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
   #scene-container{height:calc(100vh - 110px)}
   #scene-container{height:calc(100dvh - 110px)}
   #control-panel{width:230px}
+  /* keep the HUD to one row so the 3D view gets the height */
+  body{padding:6px 10px}
+  #hud-bar{gap:10px;padding:6px 12px;margin-bottom:6px}
+  .hud-value{font-size:16px}
+  .hud-speed{gap:2px}
+  .hud-speed-btn{padding:8px 8px;min-width:34px}
 }
 </style>
 
@@ -245,6 +300,20 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
     <div class="overlay-emoji">🏡</div>
     <div class="overlay-title">Home Energy Study</div>
     <div class="overlay-subtitle">You're moving in for 3 days. Everything you run — the thermostat, hot water, dishwasher, laundry, lights — costs money, and electricity is cheapest overnight and priciest in the early evening. Run things whenever you like and comfort stays high, but costs add up fast. Let things wait for cheaper hours and you'll save money, but comfort may dip. Your job is finding the right balance. First, let's meet Remy and try everything together!</div>
+    <div class="house-pick" id="house-pick">
+      <div class="house-pick-title">Which of these does your home have?</div>
+      <div class="house-pick-grid">
+        <label class="house-chip locked"><input type="checkbox" checked disabled>🌡️ Heating &amp; cooling</label>
+        <label class="house-chip locked"><input type="checkbox" checked disabled>💡 Lights</label>
+        <label class="house-chip"><input type="checkbox" data-dev="hotwater" checked>🚿 Electric water heater</label>
+        <label class="house-chip"><input type="checkbox" data-dev="dishwasher" checked>🍽️ Dishwasher</label>
+        <label class="house-chip"><input type="checkbox" data-dev="laundry" checked>👕 Washing machine</label>
+        <label class="house-chip"><input type="checkbox" data-dev="bath" checked>🛁 Bathtub</label>
+        <label class="house-chip"><input type="checkbox" data-dev="tv" checked>📺 TV</label>
+        <label class="house-chip"><input type="checkbox" data-dev="ev" checked>🚗 Electric car</label>
+      </div>
+      <div class="house-pick-note">Untick anything you don't have and it's left out of the house. No car? Remy takes the bus to work.</div>
+    </div>
     <button class="game-btn" id="start-btn">Let's go! →</button>
     <button class="game-btn-secondary" id="skip-tutorial-btn">Skip tutorial</button>
   </div>
@@ -259,6 +328,17 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
   </div>
 </div>
 
+<div class="game-overlay" id="leave-screen" style="display:none">
+  <div class="overlay-card leave-card">
+    <div class="overlay-title leave-title">💼 Before Remy leaves…</div>
+    <div class="overlay-subtitle leave-subtitle">Work is 9 AM – 5 PM. Schedule anything you want to run while he's out — or later. Each hour is colored by price: <span class="lp lp-super">cheapest</span> <span class="lp lp-off">regular</span> <span class="lp lp-peak">peak</span></div>
+    <div id="leave-rows"></div>
+    <div class="leave-actions">
+      <button class="game-btn" id="leave-go-btn">Leave for work 💼</button>
+      <button class="game-btn-secondary" id="leave-cancel-btn">Not yet — stay home</button>
+    </div>
+  </div>
+</div>
 <div class="game-overlay" id="day-end-screen" style="display:none">
   <div class="overlay-card day-end-card">
     <div class="overlay-emoji">📅</div>
@@ -302,7 +382,7 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
   <div class="hud-stat"><span class="hud-label" id="hud-metric-label">Cost so far</span><span class="hud-value" id="hud-metric-value">$0.00</span></div>
   <div class="hud-speed">
     <button id="btn-mute" class="hud-speed-btn" title="Mute/unmute music">🔊</button>
-    <button id="btn-voice-mute" class="hud-speed-btn" title="Mute/unmute Sparky's voice">🗣️</button>
+    <button id="btn-voice-mute" class="hud-speed-btn" title="Mute/unmute Remy's voice">🗣️</button>
     <button id="btn-pause" class="hud-speed-btn">Pause</button>
     <button id="btn-1x" class="hud-speed-btn active">1x</button>
     <button id="btn-2x" class="hud-speed-btn">2x</button>
@@ -313,27 +393,35 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
   <div id="scene-container"><div id="scene-status">loading…</div><div id="css2d-layer"></div>
     <div id="tutorial-step-card" style="display:none">
       <div class="tut-card-body">
-        <div class="tut-guide-name">Sparky</div>
+        <div class="tut-guide-name">Remy</div>
         <div class="tut-emoji" id="tut-step-emoji">🌡️</div>
         <div class="tut-title" id="tut-step-title">Thermostat</div>
         <div class="tut-text" id="tut-step-text"></div>
         <div class="tut-progress" id="tut-step-progress"></div>
         <button class="tut-dismiss-btn" id="tut-dismiss-btn" style="display:none">Got it →</button>
       </div>
-      <img class="sparky-figure sparky-figure-xl" src="UI_Assets/Sparky/sparky.png" alt="Sparky">
+      <img class="remy-figure remy-figure-xl" src="UI_Assets/Remy/remy.png" alt="Remy">
     </div>
     <div id="dr-event-screen" style="display:none">
       <div class="dr-card-body">
-        <div class="tut-guide-name">Sparky</div>
+        <div class="tut-guide-name">Remy</div>
         <div class="tut-emoji" id="dr-event-emoji">⚡</div>
         <div class="tut-title" id="dr-event-title"></div>
         <div class="tut-text" id="dr-event-subtitle"></div>
         <div class="dr-tips" id="dr-event-tips"></div>
         <button class="tut-dismiss-btn" id="dr-event-continue-btn">Got it →</button>
       </div>
-      <img class="sparky-figure sparky-figure-xl" src="UI_Assets/Sparky/sparky.png" alt="Sparky">
+      <img class="remy-figure remy-figure-xl" src="UI_Assets/Remy/remy.png" alt="Remy">
     </div>
     <div id="tutorial-pointer">👇</div>
+    <div id="remy-intro-caption" style="display:none;position:absolute;left:50%;top:14px;transform:translateX(-50%);background:linear-gradient(180deg,#1c2a4a,#101827);border:2px solid #fbbf24;border-radius:14px;padding:10px 20px;color:#fff;font-weight:700;font-size:15px;z-index:20;white-space:nowrap;">Hi, I'm Remy! 👋</div>
+    <div id="sleep-overlay" style="display:none;position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:20;text-align:center;">
+      <div style="background:linear-gradient(180deg,#1c2a4a,#101827);border:2px solid #60a5fa;border-radius:14px;padding:8px 18px;color:#fff;font-weight:700;font-size:15px;margin-bottom:8px;white-space:nowrap;">💤 Remy is asleep — time is moving faster</div>
+      <button class="game-btn" id="btn-wake">☀️ Wake up</button>
+    </div>
+    <div id="work-overlay" style="display:none;position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:20;text-align:center;">
+      <div style="background:linear-gradient(180deg,#1c2a4a,#101827);border:2px solid #fbbf24;border-radius:14px;padding:8px 18px;color:#fff;font-weight:700;font-size:15px;white-space:nowrap;">💼 Remy is at work until 5:00 PM — time is moving faster</div>
+    </div>
     <div id="need-alerts-layer">
       <div class="need-alert" id="alert-thermostat">🥵</div>
       <div class="need-alert" id="alert-hotwater">🥶</div>
@@ -341,13 +429,13 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
       <div class="need-alert" id="alert-laundry">🧺</div>
       <div class="need-alert" id="alert-lights">💡</div>
     </div>
-    <div id="sparky-toast" style="display:none">
-      <div class="sparky-toast-bubble">
-        <div class="sparky-toast-name">Sparky</div>
-        <div class="sparky-toast-title" id="sparky-toast-title"></div>
-        <div class="sparky-toast-text" id="sparky-toast-text"></div>
+    <div id="remy-toast" style="display:none">
+      <div class="remy-toast-bubble">
+        <div class="remy-toast-name">Remy</div>
+        <div class="remy-toast-title" id="remy-toast-title"></div>
+        <div class="remy-toast-text" id="remy-toast-text"></div>
       </div>
-      <img class="sparky-figure sparky-figure-xl" src="UI_Assets/Sparky/sparky.png" alt="Sparky">
+      <img class="remy-figure remy-figure-xl" src="UI_Assets/Remy/remy.png" alt="Remy">
     </div>
   </div>
   <div id="control-panel">
@@ -390,6 +478,17 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
       <div class="panel-title">👕 Laundry</div>
       <button id="laundryRunBtn">Run now</button>
       <div class="panel-readout" id="laundryReadout"></div>
+    </div>
+
+    <div class="panel-section" id="panel-ev">
+      <div class="panel-title">🔌 EV Charger</div>
+      <div class="ev-battery"><div class="ev-battery-fill" id="evBatteryFill"></div><span id="evBatteryText"></span></div>
+      <div class="ev-mode-btns">
+        <button id="evModeNow" data-mode="now">⚡ Charge now</button>
+        <button id="evModeCheap" data-mode="cheap">🌙 Cheapest hours only<br><small>(midnight–6 AM)</small></button>
+        <button id="evModeOff" data-mode="off">⏸ Don't charge</button>
+      </div>
+      <div class="panel-readout" id="evReadout"></div>
     </div>
 
     <div class="panel-section" id="panel-lights">
@@ -483,27 +582,55 @@ const TOTAL_GAME_HOURS=72,SIM_DT_HOURS=1/60,DECISION_INTERVAL_HOURS=1;
 // kWh figures exactly (1.3 kWh dishwasher, 3.5 kWh laundry) while running continuously
 const DISH_NOMINAL_HOURS=1,DISH_RATED_KW=1.3/DISH_NOMINAL_HOURS;
 const LAUNDRY_NOMINAL_HOURS=2,LAUNDRY_RATED_KW=3.5/LAUNDRY_NOMINAL_HOURS;
+// a bath draws real water-heating power well above the tank's 1.2kW idle
+// keep-warm load; TV is a small continuous entertainment load, not a timed run
+const BATH_NOMINAL_HOURS=0.5,BATH_RATED_KW=4.5/BATH_NOMINAL_HOURS;
+const TV_RATED_KW=0.15;
+// ── WORK + ELECTRIC CAR ──────────────────────────────────────────────────────
+// Remy works 9 AM–5 PM each day. The player sends him (click the car) any time
+// from WORK_LEAVE_FROM until WORK_LEAVE_UNTIL; after that the day counts as
+// missed. The car is an EV: each round trip uses EV_COMMUTE_KWH, and at home it
+// charges at EV_CHARGE_KW according to the player's chosen mode:
+//   'now'   — charge whenever home and not full (most EVs' default behaviour)
+//   'cheap' — charge only during the cheapest (super off-peak) hours
+//   'off'   — don't charge
+// Starting at 50% means day 1's trip is fine but the car must be charged before
+// day 2's — so every player faces at least one real "when do I charge?" choice.
+const WORK_START_HOUR=9,WORK_END_HOUR=17,WORK_LEAVE_FROM=7,WORK_LEAVE_UNTIL=12;
+const EV_CAPACITY_KWH=32,EV_CHARGE_KW=7.2,EV_COMMUTE_KWH=9,EV_START_KWH=16;
+const AWAY_SPEED_MULT=12; // clock runs this much faster while Remy is at work (same as sleep)
 
 function scoreEmoji(s){return s>=90?'😊':s>=70?'🙂':s>=50?'😐':s>=30?'😟':'😰';}
 function scoreBarColor(s){return s>=90?'#4ade80':s>=70?'#a3e635':s>=50?'#facc15':s>=30?'#fb923c':'#f87171';}
 function isEveningHour(gameTime){return(gameTime%24)>=20;}
+// the player can put Remy to bed at any time of day. Once asleep, the clock
+// runs SLEEP_SPEED_MULT times faster (devices keep running and costing as
+// normal) until the player clicks "Wake up" — when to wake is entirely the
+// player's choice, and both sleep_start/wake_up are logged.
+const SLEEP_SPEED_MULT=12; // at 1x: ~1 real second per game hour while asleep
 function clamp0to100(x){return Math.max(0,Math.min(100,x));}
 
 // ── STATE ─────────────────────────────────────────────────────────────────────
 function freshState(){
   return {
     gameTime:0,
-    devices:{thermostat:true,hotwater:true,dishwasher:true,laundry:true,lights:true},
+    devices:{thermostat:true,hotwater:true,dishwasher:true,laundry:true,lights:true,bath:true,tv:true,ev:true}, // which appliances the household has — set from the start-screen checklist (applyHouseChoice)
     setpoint:72,hwOn:true,hwOffHours:0,
     dish:{overdueHoursRaw:30,running:false,runEndTime:null},
     laundry:{overdueHoursRaw:60,running:false,runEndTime:null,usedToday:false},
     lightsOn:false,eveningDarkHours:0,
+    bath:{running:false,runEndTime:null},tvOn:false,
     cT:100,cW:100,cD:100,cL:100,cLi:100,
-    totalKwh:0,totalCost:0,costByTier:{super:0,off:0,peak:0},kwhByDevice:{hvac:0,hw:0,dish:0,laundry:0,lights:0},
-    costByDevice:{hvac:0,hw:0,dish:0,laundry:0,lights:0},
+    totalKwh:0,totalCost:0,costByTier:{super:0,off:0,peak:0},kwhByDevice:{hvac:0,hw:0,dish:0,laundry:0,lights:0,bath:0,tv:0,ev:0},
+    costByDevice:{hvac:0,hw:0,dish:0,laundry:0,lights:0,bath:0,tv:0,ev:0},
     drSavings:0,drWindow:{active:false,event:null,cumulativeKwh:0,windowStartTime:null,avgOutdoorTemp:null},
     drJustStarted:false,drJustEnded:null, // pure edge-detection flags for the live notification layer — harmless on benchmark scratch clones, never read there
     speedMultiplier:1,paused:false,done:false,gameOver:false,
+    sleeping:false,
+    ev:{socKwh:EV_START_KWH,mode:'now',charging:false},
+    schedule:[], // [{kind:'dish'|'laundry'|'thermo'|'hw', at:<abs game hour>, value}] — set on the "Before you leave" screen, run by processSchedule()
+    work:{away:false,returnAt:null,wentDay:-1,missedCheckedDay:-1},
+    workJustReturned:false,workJustMissed:false, // edge flags for the live notification layer only (like drJustStarted)
     lastSnapshotTime:0,
     lastDayIndex:0,dayEndPending:null, // day-boundary tracking for the end-of-day report (day 3's end uses the existing end-of-study screen instead)
   };
@@ -521,7 +648,7 @@ function composite(){
   let wSum=keys.reduce((s,k)=>s+BASE_WEIGHTS[k],0);
   return keys.reduce((s,k)=>s+(BASE_WEIGHTS[k]/wSum)*state['c'+k],0);
 }
-function selectedDeviceKeys(){return['thermostat','hotwater','dishwasher','laundry','lights'].filter(k=>state.devices[k]);}
+function selectedDeviceKeys(){return['thermostat','hotwater','dishwasher','laundry','lights','bath','tv','ev'].filter(k=>state.devices[k]);}
 
 // ── EVENT LOG ─────────────────────────────────────────────────────────────────
 let eventLog=[];
@@ -549,6 +676,8 @@ function logEvent(type,value,extra){
     hours_since_laundry:+state.laundry.overdueHoursRaw.toFixed(2),
     devices_selected:selectedDeviceKeys().join('+'),
     speed_multiplier:state.speedMultiplier,paused:state.paused,
+    ev_soc_pct:Math.round(100*state.ev.socKwh/EV_CAPACITY_KWH),ev_charge_mode:state.ev.mode,ev_charging:state.ev.charging,
+    at_work:state.work.away,sleeping:state.sleeping,
     condition:CONDITION,seed:SEED,
     extra:extra||null
   });
@@ -653,7 +782,18 @@ function instantaneousLoadKw(s){
   if(s.devices.lights&&s.lightsOn&&isEveningHour(s.gameTime))kw+=0.5;
   if(s.devices.dishwasher&&s.dish.running)kw+=DISH_RATED_KW;
   if(s.devices.laundry&&s.laundry.running)kw+=LAUNDRY_RATED_KW;
+  if(s.devices.bath&&s.bath.running)kw+=BATH_RATED_KW;
+  if(s.devices.tv&&s.tvOn)kw+=TV_RATED_KW;
+  kw+=evChargeKw(s);
   return kw;
+}
+// EV charging power right now: only when the car is home, not full, and the
+// chosen mode allows it at this hour
+function evChargeKw(s){
+  if(!s.devices.ev||s.work.away||s.ev.socKwh>=EV_CAPACITY_KWH-1e-6)return 0;
+  if(s.ev.mode==='now')return EV_CHARGE_KW;
+  if(s.ev.mode==='cheap'&&tierAt(s.gameTime)==='super')return EV_CHARGE_KW;
+  return 0;
 }
 function applyEnergyTick(dt){
   let out=outdoorTempAt(state.gameTime);
@@ -664,6 +804,10 @@ function applyEnergyTick(dt){
   if(state.devices.lights&&state.lightsOn&&isEveningHour(state.gameTime)){state.kwhByDevice.lights+=0.5*dt; state.costByDevice.lights+=0.5*dt*rate;}
   if(state.devices.dishwasher&&state.dish.running){state.kwhByDevice.dish+=DISH_RATED_KW*dt; state.costByDevice.dish+=DISH_RATED_KW*dt*rate;}
   if(state.devices.laundry&&state.laundry.running){state.kwhByDevice.laundry+=LAUNDRY_RATED_KW*dt; state.costByDevice.laundry+=LAUNDRY_RATED_KW*dt*rate;}
+  if(state.devices.bath&&state.bath.running){state.kwhByDevice.bath+=BATH_RATED_KW*dt; state.costByDevice.bath+=BATH_RATED_KW*dt*rate;}
+  if(state.devices.tv&&state.tvOn){state.kwhByDevice.tv+=TV_RATED_KW*dt; state.costByDevice.tv+=TV_RATED_KW*dt*rate;}
+  let evKw=evChargeKw(state);
+  if(evKw>0){state.kwhByDevice.ev+=evKw*dt; state.costByDevice.ev+=evKw*dt*rate;}
 
   // instantaneousLoadKw() is the single source of truth shared with the (future)
   // live DR banner — preview and committed outcome can never drift apart
@@ -677,6 +821,83 @@ function applyEnergyTick(dt){
 function updateDeviceRunStates(){
   if(state.dish.running&&state.gameTime>=state.dish.runEndTime)state.dish.running=false;
   if(state.laundry.running&&state.gameTime>=state.laundry.runEndTime)state.laundry.running=false;
+  if(state.bath.running&&state.gameTime>=state.bath.runEndTime)state.bath.running=false;
+}
+
+function updateEvAndWork(dt){
+  let kw=evChargeKw(state);
+  if(kw>0)state.ev.socKwh=Math.min(EV_CAPACITY_KWH,state.ev.socKwh+kw*dt);
+  let chargingNow=kw>0;
+  if(chargingNow!==state.ev.charging){state.ev.charging=chargingNow;logEvent('ev','ev_charging_change',{device:'ev'});}
+  let day=Math.floor(state.gameTime/24),hod=state.gameTime%24;
+  if(state.work.away&&state.gameTime>=state.work.returnAt){
+    state.work.away=false;state.work.returnAt=null;state.workJustReturned=true;
+    logEvent('work','work_trip_change',{device:'car',event:'returned'});
+  }
+  if(hod>=WORK_LEAVE_UNTIL&&state.work.wentDay!==day&&state.work.missedCheckedDay!==day){
+    state.work.missedCheckedDay=day;state.workJustMissed=true;
+    logEvent('work','work_missed',{device:'car'});
+  }
+}
+// ── SCHEDULED ACTIONS — run by the clock, so they fire even at fast speed /
+// asleep / at work. Logged with the same `value` names as the manual actions
+// (dishwasher_start, thermostat_set, …) so the day-end timeline picks them up,
+// but with event_type 'scheduled_action' so analysis can tell them apart.
+function processSchedule(){
+  if(!state.schedule||!state.schedule.length)return;
+  let due=state.schedule.filter(x=>state.gameTime>=x.at);
+  if(!due.length)return;
+  state.schedule=state.schedule.filter(x=>state.gameTime<x.at);
+  for(let x of due){
+    if(x.kind==='dish'){
+      if(state.dish.running){logEvent('scheduled_action','dishwasher_skipped_running',{device:'dishwasher',scheduled:true});continue;}
+      state.dish.running=true;state.dish.runEndTime=state.gameTime+DISH_NOMINAL_HOURS;state.dish.overdueHoursRaw=0;state.cD=Math.min(100,state.cD+6);
+      logEvent('scheduled_action','dishwasher_start',{device:'dishwasher',scheduled:true});
+    }else if(x.kind==='laundry'){
+      if(state.laundry.running){logEvent('scheduled_action','laundry_skipped_running',{device:'laundry',scheduled:true});continue;}
+      state.laundry.running=true;state.laundry.runEndTime=state.gameTime+LAUNDRY_NOMINAL_HOURS;state.laundry.overdueHoursRaw=0;state.laundry.usedToday=true;state.cL=Math.min(100,state.cL+5);
+      logEvent('scheduled_action','laundry_start',{device:'laundry',scheduled:true});
+    }else if(x.kind==='thermo'){
+      state.setpoint=x.value;
+      logEvent('scheduled_action','thermostat_set',{device:'thermostat',scheduled:true});
+    }else if(x.kind==='hw'){
+      state.hwOn=true;state.hwOffHours=0;
+      logEvent('scheduled_action','hotwater_toggle',{device:'hotwater',on:true,scheduled:true});
+    }
+  }
+}
+// participant: add/replace the one pending schedule entry for an appliance
+function setSchedule(kind,at,value){
+  if(state.done||state.gameOver)return;
+  state.schedule=state.schedule.filter(x=>x.kind!==kind);
+  state.schedule.push({kind,at,value:value===undefined?null:value});
+  logEvent('participant_adjustment','schedule_set',{device:{dish:'dishwasher',laundry:'laundry',thermo:'thermostat',hw:'hotwater'}[kind],kind,at,at_hour_of_day:+(at%24).toFixed(2),value:value===undefined?null:value});
+}
+function clearSchedule(kind){
+  if(!state.schedule.some(x=>x.kind===kind))return;
+  state.schedule=state.schedule.filter(x=>x.kind!==kind);
+  logEvent('participant_adjustment','schedule_cancel',{device:{dish:'dishwasher',laundry:'laundry',thermo:'thermostat',hw:'hotwater'}[kind],kind});
+}
+function scheduledFor(kind){return (state.schedule||[]).find(x=>x.kind===kind)||null;}
+
+// can Remy leave for work right now? returns null if yes, else a reason code
+function workLeaveBlocker(s){
+  let day=Math.floor(s.gameTime/24),hod=s.gameTime%24;
+  if(s.done||s.gameOver)return 'over';
+  if(s.work.away)return 'away';
+  if(s.work.wentDay===day)return 'done_today';
+  if(hod<WORK_LEAVE_FROM)return 'too_early';
+  if(hod>=WORK_LEAVE_UNTIL)return 'too_late';
+  if(s.devices.ev&&s.ev.socKwh<EV_COMMUTE_KWH)return 'battery';
+  return null;
+}
+// pure state change, no logging — shared by the participant action below and
+// the benchmark policies (which run on scratch states outside the log swap)
+function applyWorkLeave(s){
+  let day=Math.floor(s.gameTime/24);
+  s.work.away=true;s.work.wentDay=day;s.work.returnAt=day*24+WORK_END_HOUR;
+  if(s.devices.ev)s.ev.socKwh=Math.max(0,s.ev.socKwh-EV_COMMUTE_KWH); // no car = bus, no battery used
+  s.ev.charging=false;
 }
 
 const SNAPSHOT_INTERVAL_HOURS=0.25;
@@ -693,7 +914,9 @@ function tickSimulation(dt){
   state.gameTime+=dt;
   applyComfortTick(dt);
   applyEnergyTick(dt);
+  updateEvAndWork(dt);
   updateDeviceRunStates();
+  processSchedule();
   updateDrWindow(dt);
   maybeLogPeriodicSnapshot();
   // day-boundary detection for the end-of-day report — fires once per completed
@@ -734,6 +957,7 @@ function startDishwasher(){
   state.dish.overdueHoursRaw=0;
   state.cD=Math.min(100,state.cD+6);
   logEvent('participant_adjustment','dishwasher_start',{device:'dishwasher'});
+  clearSchedule('dish'); // started by hand — drop any pending scheduled start
 }
 function startLaundry(){
   if(state.done||state.gameOver)return;
@@ -744,11 +968,39 @@ function startLaundry(){
   state.laundry.usedToday=true;
   state.cL=Math.min(100,state.cL+5);
   logEvent('participant_adjustment','laundry_start',{device:'laundry'});
+  clearSchedule('laundry'); // started by hand — drop any pending scheduled start
 }
 function toggleLights(on){
   if(state.done||state.gameOver)return;
   state.lightsOn=!!on;
   logEvent('participant_adjustment','lights_toggle',{device:'lights',on:state.lightsOn});
+}
+function startBath(){
+  if(state.done||state.gameOver)return;
+  if(state.bath.running)return;
+  state.bath.running=true;
+  state.bath.runEndTime=state.gameTime+BATH_NOMINAL_HOURS;
+  state.cW=Math.min(100,state.cW+10); // a bath is a treat, on top of whatever the tank toggle is already doing
+  logEvent('participant_adjustment','bath_start',{device:'bath'});
+}
+function toggleTv(on){
+  if(state.done||state.gameOver)return;
+  state.tvOn=!!on;
+  logEvent('participant_adjustment','tv_toggle',{device:'tv',on:state.tvOn});
+}
+function leaveForWork(){
+  let why=workLeaveBlocker(state);
+  if(why)return why;
+  let late=(state.gameTime%24)>WORK_START_HOUR+0.05;
+  applyWorkLeave(state);
+  logEvent('work','work_trip_change',{device:'car',event:'left',late});
+  return null;
+}
+function setEvChargeMode(mode){
+  if(state.done||state.gameOver)return;
+  if(!['now','cheap','off'].includes(mode)||state.ev.mode===mode)return;
+  state.ev.mode=mode;
+  logEvent('participant_adjustment','ev_mode_set',{device:'ev',mode});
 }
 function setSpeed(mult){if(state.done||state.gameOver)return;state.speedMultiplier=mult;logEvent('participant_adjustment','speed_change',{mult});}
 function togglePause(){if(state.done||state.gameOver)return;state.paused=!state.paused;logEvent('participant_adjustment',state.paused?'pause':'resume',{});}
@@ -762,7 +1014,7 @@ function frameStep(nowMs){
   let dtMs=Math.min(nowMs-lastFrameMs,250);
   lastFrameMs=nowMs;
   if(!state.paused&&!state.done&&!state.gameOver){
-    simAccumulatorMs+=dtMs*SPEED_MULTIPLIERS[state.speedMultiplier];
+    simAccumulatorMs+=dtMs*SPEED_MULTIPLIERS[state.speedMultiplier]*(state.sleeping?SLEEP_SPEED_MULT:state.work.away?AWAY_SPEED_MULT:1);
     let msPerStep=SIM_DT_HOURS*REAL_MS_PER_GAME_HOUR_AT_1X;
     while(simAccumulatorMs>=msPerStep){
       tickSimulation(SIM_DT_HOURS);
@@ -785,7 +1037,15 @@ function tickWithScratchState(sim,dt){
 }
 function compositeOf(trial){let saved=state;state=trial;let c=composite();state=saved;return c;}
 
+// both benchmark households commute at 9 AM like Remy; the typical one charges
+// whenever the car is home, the cost-minimizing one only in the cheapest hours
+function benchmarkCommute(sim){
+  let hod=sim.gameTime%24;
+  if(hod>=WORK_START_HOUR-0.01&&!workLeaveBlocker(sim))applyWorkLeave(sim);
+}
 function maxComfortPolicy(sim){
+  sim.ev.mode='now';
+  benchmarkCommute(sim);
   sim.setpoint=70;
   if(sim.devices.hotwater)sim.hwOn=true;
   if(sim.devices.lights)sim.lightsOn=isEveningHour(sim.gameTime);
@@ -798,6 +1058,8 @@ function maxComfortPolicy(sim){
 }
 function minCostPolicy(sim){
   const FLOOR=41;
+  sim.ev.mode='cheap';
+  benchmarkCommute(sim);
   function previewOutcome(patch){
     let probe=cloneState(sim);
     Object.assign(probe,patch);
@@ -868,7 +1130,7 @@ function generateCode(){
   let lCount=eventLog.filter(e=>e.value==='laundry_start').length;
   let dCount=eventLog.filter(e=>e.value==='dishwasher_start').length;
   let daysOK=state.done?3:Math.min(3,Math.floor(state.gameTime/24)+1);
-  let devFlags=['thermostat','hotwater','dishwasher','laundry','lights'].map(k=>state.devices[k]?'1':'0').join('');
+  let devFlags=['thermostat','hotwater','dishwasher','laundry','lights','bath','tv','ev'].map(k=>state.devices[k]?'1':'0').join('');
   return[CONDITION==='cost'?'C':'K',SEED,daysOK,Math.round(state.totalKwh*10),Math.round(netC*100),Math.round(composite()),avgSP,lCount,dCount,Math.round(state.drSavings*100),state.gameOver?'GO':'OK',devFlags].join('-');
 }
 function buildCSV(){
@@ -882,7 +1144,8 @@ function buildCSV(){
     'total_kwh_so_far','total_cost_so_far','dr_savings_so_far',
     'hw_on','lights_on','dish_running','laundry_running',
     'hours_since_dish','hours_since_laundry','devices_selected',
-    'speed_multiplier','paused','extra'
+    'speed_multiplier','paused',
+    'ev_soc_pct','ev_charge_mode','ev_charging','at_work','sleeping','extra'
   ];
   const code=generateCode();
   const rows=eventLog.map(e=>[
@@ -894,7 +1157,8 @@ function buildCSV(){
     e.total_kwh_so_far,e.total_cost_so_far,e.dr_savings_so_far,
     e.hw_on?1:0,e.lights_on?1:0,e.dish_running?1:0,e.laundry_running?1:0,
     e.hours_since_dish,e.hours_since_laundry,e.devices_selected,
-    e.speed_multiplier,e.paused?1:0,e.extra?JSON.stringify(e.extra):''
+    e.speed_multiplier,e.paused?1:0,
+    e.ev_soc_pct,e.ev_charge_mode,e.ev_charging?1:0,e.at_work?1:0,e.sleeping?1:0,e.extra?JSON.stringify(e.extra):''
   ]);
   function cell(v){let s=String(v===null||v===undefined?'':v);if(s.includes(',')||s.includes('"')||s.includes('\n'))s='"'+s.replace(/"/g,'""')+'"';return s;}
   return[COLS.join(','),...rows.map(r=>r.map(cell).join(','))].join('\n');
@@ -1004,7 +1268,22 @@ let gameStarted = new URLSearchParams(window.location.search).get('arrange') ===
 let endScreenShown = false;
 if(gameStarted) document.getElementById('start-screen').style.display = 'none';
 
+// ── Which appliances this household has — read from the start-screen
+// checklist when the player starts (either button). Absent appliances use no
+// power, have no comfort score, and are removed from the 3D house
+// (window.applyHouseAppliances, module script). Logged once.
+let houseChoiceApplied = false;
+function applyHouseChoice(){
+  if(houseChoiceApplied) return;
+  houseChoiceApplied = true;
+  document.querySelectorAll('#house-pick input[data-dev]').forEach(cb=>{ state.devices[cb.dataset.dev] = cb.checked; });
+  if(!state.devices.hotwater) state.hwOn = false;
+  benchmarkResults = null; // benchmarks must simulate the same household
+  logEvent('setup','appliances_selected',{devices:Object.assign({},state.devices)});
+  if(window.applyHouseAppliances) window.applyHouseAppliances();
+}
 document.getElementById('start-btn').addEventListener('click', ()=>{
+  applyHouseChoice();
   document.getElementById('start-screen').style.display = 'none';
   // the module script's own start-btn listener takes over from here and
   // kicks off the guided tutorial — gameStarted stays false until that
@@ -1031,13 +1310,14 @@ document.getElementById('btn-mute').addEventListener('click', ()=>{
 // starting it (unlike the arrange-mode dev bypass above, which does the same
 // two things at load time) is all that's needed.
 document.getElementById('skip-tutorial-btn').addEventListener('click', ()=>{
+  applyHouseChoice();
   document.getElementById('start-screen').style.display = 'none';
   bgMusic.play().catch(()=>{});
   gameStarted = true;
 });
 
-// ── Sparky's tutorial voice — pre-rendered neural-voice lines (edge-tts,
-// en-US-AnaNeural), one per tutorial step, played via showTutorialStep()
+// ── Remy's tutorial voice — pre-rendered neural-voice lines (edge-tts,
+// en-US-AndrewNeural, pitch +12Hz, rate +4%; files in UI_Assets/Sounds/remy_tutorial and remy_notify), one per tutorial step, played via showTutorialStep()
 // below. Own mute toggle since a player might want music but not voice
 // (or vice versa).
 const tutorialVoice = document.getElementById('tutorial-voice');
@@ -1178,16 +1458,19 @@ function reconstructDayRuns(dayIndex, valueMatch, durationHours){
 }
 const DAY_END_ROWS = [
   { label:'🌡️ Thermostat', type:'ticks' },
-  { label:'🚿 Hot Water', type:'segments', onField:'hw_on', valueMatch:'hotwater_toggle', initialOn:true },
-  { label:'🍽️ Dishwasher', type:'runs', valueMatch:'dishwasher_start', duration:DISH_NOMINAL_HOURS },
-  { label:'👕 Laundry', type:'runs', valueMatch:'laundry_start', duration:LAUNDRY_NOMINAL_HOURS },
+  { label:'🚿 Hot Water', device:'hotwater', type:'segments', onField:'hw_on', valueMatch:'hotwater_toggle', initialOn:true },
+  { label:'🍽️ Dishwasher', device:'dishwasher', type:'runs', valueMatch:'dishwasher_start', duration:DISH_NOMINAL_HOURS },
+  { label:'👕 Laundry', device:'laundry', type:'runs', valueMatch:'laundry_start', duration:LAUNDRY_NOMINAL_HOURS },
   { label:'💡 Lights', type:'segments', onField:'lights_on', valueMatch:'lights_toggle', initialOn:false },
+  { label:'💼 At work', type:'segments', onField:'at_work', valueMatch:'work_trip_change', initialOn:false },
+  { label:'🔌 EV charging', device:'ev', type:'segments', onField:'ev_charging', valueMatch:'ev_charging_change', initialOn:false },
 ];
 function renderDayEndTimeline(dayIndex){
   let dayStart = dayIndex*24;
   let tierBg = TOU_TIER_24.map(tier=>'<div class="dt-hour" style="background:'+TOU_TIER_COLOR[tier]+'"></div>').join('');
   let html = '';
   for(let row of DAY_END_ROWS){
+    if(row.device && !state.devices[row.device]) continue; // appliance not in this household
     html += '<div class="dt-row"><div class="dt-row-label">'+row.label+'</div><div class="dt-bar">'+tierBg;
     if(row.type==='ticks'){
       let events = eventLog.filter(e=>e.value==='thermostat_set' && e.game_time_hours>=dayStart && e.game_time_hours<dayStart+24);
@@ -1273,7 +1556,21 @@ async function initScene(){
   scene.background = new THREE.Color(0x0a0f1e);
 
   const camera = new THREE.PerspectiveCamera(45, container.clientWidth/container.clientHeight, 0.1, 100);
-  camera.position.set(9, 21, 10); // steep-ish overhead angle so the 4-room grid reads without orbiting
+  // narrow screens (phones in portrait): keep the same left-right coverage as
+  // the desktop view by widening the vertical FOV, so the car / charger /
+  // bus stop at the east edge stay on screen instead of being cropped off
+  const BASE_FOV = 45, BASE_ASPECT = 1.35;
+  // portrait phones: start with the camera swung round to the east, so the
+  // house + driveway (which run east-west) line up with the tall screen
+  const PORTRAIT_START = container.clientWidth < container.clientHeight;
+  const BASE_ASPECT_PORTRAIT = 1.05;
+  function fitCameraFov(){
+    let a = camera.aspect, base = PORTRAIT_START ? BASE_ASPECT_PORTRAIT : BASE_ASPECT;
+    camera.fov = a >= base ? BASE_FOV
+      : Math.min(78, 2*THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(BASE_FOV/2))*base/a)));
+  }
+  fitCameraFov(); camera.updateProjectionMatrix();
+  camera.position.set(11.5, 22, 9); // steep-ish overhead angle so the 4-room grid reads without orbiting — shifted a little east (with the orbit target below) so the driveway/car beside the front door is in view too
 
   const renderer = new THREE.WebGLRenderer({ antialias:true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5)); // perf guardrail
@@ -1364,9 +1661,13 @@ async function initScene(){
       obj.traverse(o=>{ if(o.isMesh){ o.userData.arrangeId = id; arrangeMeshes.push(o); } });
     }
   }
+  // the finalized house layout (arranged in ?arrange=1 mode), built in so every
+  // browser gets it — a layout saved in this browser's localStorage still wins
+  const BUILTIN_LAYOUT = {"bedroom_window":{"x":-6,"z":-9.75,"rotY":0,"scale":1},"living_window":{"x":1,"z":-9.75,"rotY":0,"scale":1},"kitchen_window":{"x":-4,"z":9.4,"rotY":-3.142,"scale":1},"bathroom_window":{"x":9.75,"z":2,"rotY":-1.571,"scale":1},"front_door":{"x":7.1,"z":-6,"rotY":0,"scale":1},"back_door":{"x":-2,"z":7,"rotY":1.571,"scale":1},"thermostat":{"x":6,"z":-7.85,"rotY":0,"scale":1},"lights":{"x":7,"z":-1,"rotY":0,"scale":1},"hotwater":{"x":7,"z":6.5,"rotY":0,"scale":1},"bed":{"x":-2.5,"z":-6,"rotY":-1.571,"scale":1},"couch":{"x":3,"z":-3,"rotY":-3.142,"scale":1},"fridge":{"x":-0.5,"z":4.5,"rotY":-1.571,"scale":1},"laundry":{"x":7,"z":5,"rotY":3.142,"scale":1},"coffee_table":{"x":3,"z":-5.5,"rotY":0,"scale":1},"oven":{"x":-7,"z":3,"rotY":0,"scale":1.21},"toilet":{"x":6.5,"z":1.5,"rotY":-0.785,"scale":1},"dishwasher":{"x":-7,"z":4.5,"rotY":1.571,"scale":1.61},"tv":{"x":3,"z":-7.7,"rotY":0,"scale":1},"bedroom_plant":{"x":-6.5,"z":-1.3,"rotY":0,"scale":1},"bathtub":{"x":2,"z":7,"rotY":-4.712,"scale":1},"cabinet":{"x":-8,"z":5.5,"rotY":0,"scale":1},"rug":{"x":3,"z":-5.5,"rotY":0,"scale":1},"bedroom_painting":{"x":-7.5,"z":-4.5,"rotY":-6.283,"scale":1},"sink":{"x":4,"z":0.5,"rotY":-1.571,"scale":1},"shelf":{"x":-0.5,"z":6.5,"rotY":-1.571,"scale":1},"living_painting":{"x":7.5,"z":-5,"rotY":-3.142,"scale":1},"mirror":{"x":4,"z":0.15,"rotY":-1.571,"scale":1},"custom_0_doormat":{"x":7.5,"z":-2,"rotY":-1.571,"scale":1,"spawn":{"source":"psx","file":"doormat"}},"custom_3_trashBin":{"x":-0.5,"z":0.5,"rotY":0,"scale":1,"spawn":{"source":"psx","file":"trashBin"}},"custom_4_Bathroom_Sink":{"x":0,"z":0,"rotY":0,"scale":1,"spawn":{"source":"fbx","file":"Bathroom/Sink"}},"custom_5_Bathroom_Sink":{"x":0,"z":0,"rotY":0,"scale":1,"spawn":{"source":"fbx","file":"Bathroom/Sink"}},"custom_6_Bathroom_Sink":{"x":0,"z":0,"rotY":0,"scale":1,"spawn":{"source":"fbx","file":"Bathroom/Sink"}},"custom_7_Bathroom_Sink":{"x":0,"z":0,"rotY":0,"scale":1,"spawn":{"source":"fbx","file":"Bathroom/Sink"}},"custom_8_Bathroom_Sink":{"x":0,"z":0,"rotY":0,"scale":1,"spawn":{"source":"fbx","file":"Bathroom/Sink"}},"custom_9_cabinetBig":{"x":-7.5,"z":-1,"rotY":-4.712,"scale":1,"spawn":{"source":"psx","file":"cabinetBig"}},"custom_10_cabinetHigh":{"x":0,"z":0,"rotY":0,"scale":1,"spawn":{"source":"psx","file":"cabinetHigh"}},"custom_11_cabinetHigh":{"x":0,"z":0,"rotY":0,"scale":1,"spawn":{"source":"psx","file":"cabinetHigh"}},"custom_12_cabinetHigh":{"x":0,"z":0,"rotY":0,"scale":1,"spawn":{"source":"psx","file":"cabinetHigh"}},"custom_13_cabinetHighCorner":{"x":0,"z":0,"rotY":0,"scale":1,"spawn":{"source":"psx","file":"cabinetHighCorner"}},"custom_14_cabinetHighCorner":{"x":-2,"z":0.5,"rotY":0,"scale":2.5,"spawn":{"source":"psx","file":"cabinetHighCorner"}},"custom_15_cabinetBig":{"x":-7.5,"z":-2.5,"rotY":-4.712,"scale":1,"spawn":{"source":"psx","file":"cabinetBig"}},"custom_17_cabinetSink":{"x":-8,"z":6.5,"rotY":0,"scale":1.1,"spawn":{"source":"psx","file":"cabinetSink"}},"custom_18_cabinetLow":{"x":-6.5,"z":8,"rotY":-4.712,"scale":1,"spawn":{"source":"psx","file":"cabinetLow"}},"custom_19_cabinetLowCorner":{"x":-7.5,"z":8,"rotY":-4.712,"scale":1,"spawn":{"source":"psx","file":"cabinetLowCorner"}},"custom_0_couchBig2":{"x":0.5,"z":-5.5,"rotY":-4.712,"scale":1,"spawn":{"source":"psx","file":"couchBig2"}},"custom_6_table":{"x":-7,"z":-6.5,"rotY":-1.571,"scale":1,"spawn":{"source":"psx","file":"table"}},"custom_12_chair2":{"x":-6,"z":-6.5,"rotY":-1.571,"scale":0.91,"spawn":{"source":"psx","file":"chair2"}}};
   async function applySavedLayout(){
-    let raw = localStorage.getItem(LAYOUT_STORAGE_KEY);
-    if(!raw) return;
+    let raw = null;
+    try{ raw = localStorage.getItem(LAYOUT_STORAGE_KEY); }catch(e){}
+    if(!raw) raw = JSON.stringify(BUILTIN_LAYOUT);
     try{
       let layout = JSON.parse(raw);
       for(const [id, t] of Object.entries(layout)){
@@ -1659,6 +1960,12 @@ async function initScene(){
     dishwasher: { emoji:'🍽️', name:'Dishwasher' },
     laundry:    { emoji:'👕', name:'Laundry' },
     lights:     { emoji:'💡', name:'Lights' },
+    bath:       { emoji:'🛁', name:'Take a Bath' },
+    tv:         { emoji:'📺', name:'Watch TV' },
+    bed:        { emoji:'🛏️', name:'Sleep' },
+    car:        { emoji:'🚗', name:'Go to work' },
+    bus:        { emoji:'🚌', name:'Go to work' },
+    ev:         { emoji:'🔌', name:'EV Charger' },
   };
 
   function tagAppliance(obj, id){
@@ -1741,6 +2048,7 @@ async function initScene(){
     let bed = await loadProp('bed');
     bed.position.set(-6.3, 0, -6);
     faceRoomCenter(bed, 'bedroom');
+    tagAppliance(bed, 'bed');
     tagShadows(bed);
     scene.add(bed);
     registerArrangeable('bed', bed);
@@ -1792,6 +2100,7 @@ async function initScene(){
     let couch = await loadProp('couchBig');
     couch.position.set(3, 0, -4);
     faceRoomCenter(couch, 'livingroom');
+    tagAppliance(couch, 'tv'); // you watch TV by sitting on the couch — the TV prop itself stays decorative
     tagShadows(couch); scene.add(couch);
     registerArrangeable('couch', couch);
 
@@ -1889,6 +2198,7 @@ async function initScene(){
     let tub = await loadProp('bathtub');
     tub.position.set(4.5, 0, 6.5);
     faceRoomCenter(tub, 'bathroom');
+    tagAppliance(tub, 'bath'); // separate from the hot water tank's own toggle — this is the dedicated "take a bath" click target
     tagShadows(tub); scene.add(tub);
     registerArrangeable('bathtub', tub);
 
@@ -1906,6 +2216,180 @@ async function initScene(){
   }
 
   await Promise.all([buildBedroom(), buildLivingRoom(), buildKitchen(), buildBathroom()]);
+  // ══════════════════════════════════════════════════════════════════════
+  // Driveway, road, EV charger and Remy's car (Seat Mii Electric, simplified
+  // to ~350k tris + Draco, plates/logo/interior removed — see
+  // 3D Models/seat_mii_electric/). The car's own +Z is "forward" after the
+  // normalising wrap below; its four wheels are re-parented under pivots so
+  // they can spin (rotation.x) and the fronts can steer (rotation.y).
+  // ══════════════════════════════════════════════════════════════════════
+  const DRIVE = { parkX:11.6, parkZ:-6.2, roadX:17.5 };
+  const CAR_LENGTH_UNITS = 4.4;          // Remy is 2.2 units tall, so ~2x his height
+  const CAR_PARK_HEADING = -Math.PI/2;   // parked nose-in, facing the house (west)
+  const CAR_DOOR_SPOT = new THREE.Vector3(DRIVE.parkX-0.4, 0, DRIVE.parkZ+1.9); // where Remy stands to get in/out
+  const CHARGER_SPOT  = new THREE.Vector3(9.0, 0, -7.4);                          // where Remy stands to use the charger
+  let car = null, carSpin = [], carSteer = [], carWheelRadius = 0.35, carWheelbase = 2.6;
+  let carAnim = null, carGone = false, chargerLedMat = null, chargeCable = null;
+  const BUS_SPOT = new THREE.Vector3(11.0, 0, -2.6); // where Remy waits for the bus (households without a car)
+  let busStop = null, busClickMeshes = [];
+  async function buildDrivewayAndCar(){
+    const flat = (w,d,color,x,z,y)=>{ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d), new THREE.MeshStandardMaterial({color, roughness:0.95})); m.rotation.x=-Math.PI/2; m.position.set(x,y,z); m.receiveShadow=true; scene.add(m); return m; };
+    flat(7.3, 4.4, 0x777b82, 8+7.3/2, DRIVE.parkZ, -0.02);          // driveway (house wall -> road edge)
+    flat(1.4, 2.6, 0x8a8f96, 8.9, -2.6, -0.018);                    // short path from the front door to the driveway
+    flat(4.4, 64, 0x2b2e33, DRIVE.roadX, 0, -0.016);                // road
+    for(let z=-30; z<32; z+=4) flat(0.16, 1.8, 0xe5e7eb, DRIVE.roadX, z, -0.012); // centre-line dashes
+
+    // wall-mounted charger on the house's east wall, next to the driveway
+    const charger = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.75, 0.5), new THREE.MeshStandardMaterial({color:0xf1f5f9, roughness:0.5, metalness:0.1}));
+    chargerLedMat = new THREE.MeshStandardMaterial({color:0x334155, emissive:0x000000});
+    const led = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.06, 0.3), chargerLedMat); led.position.set(0.12, 0.22, 0);
+    const holster = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.18, 12), new THREE.MeshStandardMaterial({color:0x111827})); holster.rotation.z=Math.PI/2; holster.position.set(0.16,-0.12,0);
+    charger.add(body, led, holster);
+    charger.position.set(8.2, 1.25, -7.6);
+    tagShadows(charger); scene.add(charger);
+    tagAppliance(charger, 'ev');
+
+    // the car
+    let gltf = await gltfLoader.loadAsync(encodeURI(MODELS_BASE+'seat_mii_electric/seat_mii_game.glb'));
+    let model = gltf.scene;
+    let wheelNodes = {};
+    model.traverse(o=>{ let m=o.name && o.name.match(/wheel_(FL|FR|RL|RR)$/); if(m) wheelNodes[m[1]] = o; });
+    model.updateMatrixWorld(true);
+    const centerOf = o=>new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
+    let wc = {}; for(const k in wheelNodes) wc[k] = centerOf(wheelNodes[k]);
+    let fwd = wc.FL.clone().add(wc.FR).sub(wc.RL).sub(wc.RR); fwd.y = 0; fwd.normalize();
+    let inner = new THREE.Group(); inner.add(model);
+    model.rotation.y = -Math.atan2(fwd.x, fwd.z);          // model's front now points along +Z
+    inner.updateMatrixWorld(true);
+    let box = new THREE.Box3().setFromObject(inner), size = box.getSize(new THREE.Vector3());
+    let sc = CAR_LENGTH_UNITS/size.z;
+    inner.scale.setScalar(sc);
+    inner.updateMatrixWorld(true);
+    box = new THREE.Box3().setFromObject(inner);
+    let ctr = box.getCenter(new THREE.Vector3());
+    inner.position.set(-ctr.x, -box.min.y, -ctr.z);         // centred on x/z, wheels on the ground
+    car = new THREE.Group(); car.add(inner);
+    car.updateMatrixWorld(true);
+    // wheel pivots: steer (y) > spin (x) > wheel, placed at each wheel's centre
+    for(const k of ['FL','FR','RL','RR']){
+      let w = wheelNodes[k]; if(!w) continue;
+      let wb = new THREE.Box3().setFromObject(w);
+      let c = wb.getCenter(new THREE.Vector3()); car.worldToLocal(c);
+      carWheelRadius = wb.getSize(new THREE.Vector3()).y/2;
+      let steer = new THREE.Group(); steer.position.copy(c); car.add(steer);
+      let spin = new THREE.Group(); steer.add(spin);
+      car.updateMatrixWorld(true);
+      spin.attach(w);
+      carSpin.push(spin);
+      if(k[0]==='F') carSteer.push(steer);
+    }
+    if(wheelNodes.FL && wheelNodes.RL){
+      let f = centerOf(wheelNodes.FL), r = centerOf(wheelNodes.RL); carWheelbase = Math.abs(f.z - r.z) || carWheelbase;
+    }
+    car.position.set(DRIVE.parkX, 0, DRIVE.parkZ);
+    car.rotation.y = CAR_PARK_HEADING;
+    tagShadows(car); scene.add(car);
+    car.userData.highlightScale = 0.3;
+    tagAppliance(car, 'car');
+
+    // charging cable — a simple sagging tube from the charger to the car's nose
+    const cablePath = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(8.36, 1.13, -7.6), new THREE.Vector3(8.7, 0.25, -7.2),
+      new THREE.Vector3(9.15, 0.35, -6.7), new THREE.Vector3(9.55, 0.7, -6.45)]);
+    chargeCable = new THREE.Mesh(new THREE.TubeGeometry(cablePath, 24, 0.035, 6, false), new THREE.MeshStandardMaterial({color:0x111827, roughness:0.6}));
+    chargeCable.castShadow = true; scene.add(chargeCable);
+
+    // bus stop by the road — only shown for households without a car
+    busStop = new THREE.Group();
+    const grey = new THREE.MeshStandardMaterial({color:0x6b7280, roughness:0.6, metalness:0.3});
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.6, 10), grey); pole.position.set(0, 1.3, -1.0);
+    const sign = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.55, 0.75), new THREE.MeshStandardMaterial({color:0x2563eb, roughness:0.5})); sign.position.set(0, 2.3, -1.0);
+    const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.12, 0.6), new THREE.MeshStandardMaterial({color:0xf8fafc})); stripe.position.set(0, 2.38, -1.0);
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.07, 1.5), new THREE.MeshStandardMaterial({color:0x8b5a2b, roughness:0.8})); seat.position.set(0, 0.46, 0.35);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.7, 2.0), new THREE.MeshStandardMaterial({color:0xbfdbfe, transparent:true, opacity:0.35, roughness:0.1})); back.position.set(-0.3, 1.0, 0.35);
+    const roofP = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.06, 2.1), new THREE.MeshStandardMaterial({color:0x2563eb, roughness:0.5})); roofP.position.set(-0.05, 1.88, 0.35);
+    busStop.add(pole, sign, stripe, seat, back, roofP);
+    for(const z of [-0.3, 1.0]){ const leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.45, 0.06), grey); leg.position.set(0, 0.22, z); busStop.add(leg); }
+    busStop.position.set(11.8, 0, -1.6);
+    tagShadows(busStop); scene.add(busStop);
+    tagAppliance(busStop, 'bus');
+    // not clickable / not visible unless the household has no car (see applyHouseAppliances)
+    busClickMeshes = applianceMeshes.filter(m=>m.userData.applianceId==='bus');
+    for(const m of busClickMeshes) applianceMeshes.splice(applianceMeshes.indexOf(m), 1);
+    busStop.visible = false;
+    busStop.traverse(o=>{ if(o.isCSS2DObject) o.visible = false; });
+  }
+
+  // ── car driving: a list of path segments (CatmullRom curves) each driven
+  // in a gear (+1 forward / -1 reverse). Heading follows the curve tangent
+  // (flipped in reverse), wheels spin by distance/radius, and the front
+  // wheels steer from the path's curvature (bicycle model: atan(L·κ)).
+  const CAR_TOP_SPEED = 4.5; // units/sec (real time)
+  function startCarDrive(segments, onDone){
+    carAnim = { segs: segments.map(sg=>({ curve:new THREE.CatmullRomCurve3(sg.pts), gear:sg.gear })), i:0, d:0, onDone };
+    carAnim.segs.forEach(sg=>{ sg.len = sg.curve.getLength(); });
+    carGone = false; car.visible = true;
+  }
+  function headingOnSeg(sg, u){
+    let t = sg.curve.getTangentAt(Math.min(0.999, Math.max(0.001, u)));
+    return sg.gear>0 ? Math.atan2(t.x, t.z) : Math.atan2(-t.x, -t.z);
+  }
+  function updateCar(dt){
+    if(!car || !carAnim) return;
+    let sg = carAnim.segs[carAnim.i];
+    let remaining = sg.len - carAnim.d;
+    let v = Math.min(CAR_TOP_SPEED, 0.7 + 1.4*Math.min(carAnim.d, remaining));
+    let step = Math.min(remaining, v*dt);
+    let h0 = car.rotation.y;
+    carAnim.d += step;
+    let u = carAnim.d / sg.len;
+    car.position.copy(sg.curve.getPointAt(Math.min(1,u)));
+    let h1 = headingOnSeg(sg, u);
+    car.rotation.y = h1;
+    carSpin.forEach(w=>{ w.rotation.x += sg.gear*step/carWheelRadius; });
+    let dh = Math.atan2(Math.sin(h1-h0), Math.cos(h1-h0));
+    let kappa = step>1e-4 ? dh/(sg.gear*step) : 0;
+    let steerAngle = Math.max(-0.55, Math.min(0.55, Math.atan(carWheelbase*kappa)));
+    carSteer.forEach(w=>{ w.rotation.y += (steerAngle - w.rotation.y)*Math.min(1, dt*8); });
+    if(carAnim.d >= sg.len - 1e-4){
+      carAnim.i++; carAnim.d = 0;
+      if(carAnim.i >= carAnim.segs.length){
+        let done = carAnim.onDone; carAnim = null;
+        carSteer.forEach(w=>{ w.rotation.y = 0; });
+        if(done) done();
+      }
+    }
+  }
+  const V = (x,z)=>new THREE.Vector3(x,0,z);
+  function driveCarToWork(){
+    // reverse out of the driveway, swinging the tail south onto the northbound
+    // lane, then drive north off the map
+    startCarDrive([
+      { gear:-1, pts:[V(DRIVE.parkX,DRIVE.parkZ), V(14.2,DRIVE.parkZ), V(17.0,-5.6), V(18.6,-3.4)] },
+      { gear: 1, pts:[V(18.6,-3.4), V(18.6,-12), V(18.6,-24), V(18.6,-40)] },
+    ], ()=>{ car.visible = false; carGone = true; });
+  }
+  function driveCarHome(onParked){
+    car.position.set(16.4, 0, -40); car.rotation.y = Math.PI; // arriving southbound
+    startCarDrive([
+      { gear: 1, pts:[V(16.4,-40), V(16.4,-20), V(16.4,-9.6), V(15.3,-6.7), V(13.8,DRIVE.parkZ), V(DRIVE.parkX,DRIVE.parkZ)] },
+    ], onParked);
+  }
+  function updateChargerVisual(){
+    if(!chargerLedMat || !state.devices.ev) return;
+    let home = !state.work.away && !carGone && !carAnim;
+    if(chargeCable) chargeCable.visible = home;
+    if(!home){ chargerLedMat.emissive.setHex(0x000000); return; }
+    if(state.ev.charging){
+      chargerLedMat.emissive.setHex(0x22c55e);
+      chargerLedMat.emissiveIntensity = 0.6 + 0.6*Math.abs(Math.sin(performance.now()/350));
+    } else {
+      chargerLedMat.emissive.setHex(0x3b82f6); chargerLedMat.emissiveIntensity = 0.7;
+    }
+  }
+
+  await buildDrivewayAndCar();
   await applySavedLayout(); // re-apply any saved arrange-mode layout (repositioning + recreating spawned pieces) on top of the hardcoded defaults above
 
   // ══════════════════════════════════════════════════════════════════════
@@ -1918,6 +2402,9 @@ async function initScene(){
   // the way and isn't part of what's being arranged.
   // ══════════════════════════════════════════════════════════════════════
   let avatar = null, avatarMixer = null, walkAction = null, walkClipReady = false, walkActive = false;
+  let waveAction = null, sitAction = null, lieAction = null, wakeAction = null;
+  let avatarBusyAction = null; // the one-shot/held action (wave/sit/lie) currently owning the avatar, or null when walk/idle is in control
+  let avatarSitReason = null; // 'tv' | null — set while Remy is seated on the couch watching TV
   if(!ARRANGE_MODE){
     // "Walking Remy.fbx" is a single Mixamo export bundling mesh+skeleton+
     // walk-clip together (unlike the old rabbit, which shipped as separate
@@ -1953,7 +2440,121 @@ async function initScene(){
       walkAction.setLoop(THREE.LoopRepeat);
       walkClipReady = true;
     }
+
+    // Extra one-shot/held poses (wave for the intro, sit on the couch for TV, lie+wake
+    // for sleep) — each is its own Mixamo export of the SAME uploaded Remy
+    // character, so the clip's bone-name tracks resolve directly onto this
+    // avatar's existing skeleton via clipAction's root (no retargeting math
+    // needed, same trick as the old rabbit's separate walk/run files). Only
+    // the clip is used; each file's own bundled mesh/skeleton is discarded.
+    // keepHipHeight: for sit/lie, the hips' vertical motion IS the pose (it's
+    // what lowers Remy onto the seat/mattress), so the hips position track
+    // is kept with only its X/Z pinned to the bind pose — avatar.position
+    // still owns where he is in the room. Other position tracks are dropped.
+    let remyHips = null; avatar.traverse(o=>{ if(!remyHips && o.isBone && /Hips$/.test(o.name)) remyHips = o; }); // Mixamo prefixes bone names (e.g. 'mixamorig6Hips')
+    async function loadRemyActionClip(filename, keepHipHeight){
+      let fbx = await fbxLoader.loadAsync(encodeURI(MODELS_BASE+filename));
+      let clip = fbx.animations.find(a=>a.tracks.length>0) || fbx.animations[0];
+      if(!clip) return null;
+      clip.tracks = clip.tracks.filter(t => {
+        if(!t.name.endsWith('.position')) return true;
+        if(keepHipHeight && remyHips && /Hips\.position$/.test(t.name)){
+          for(let i=0;i<t.values.length;i+=3){ t.values[i] = remyHips.position.x; t.values[i+2] = remyHips.position.z; }
+          return true;
+        }
+        return false;
+      });
+      let action = avatarMixer.clipAction(clip);
+      action.enabled = false; // only the currently-active action should ever be enabled, see playAvatarAction()
+      return action;
+    }
+    [waveAction, sitAction, lieAction, wakeAction] = await Promise.all([
+      loadRemyActionClip('Waving Gesture Remy.fbx'),
+      loadRemyActionClip('Sitting Remy.fbx', true),
+      loadRemyActionClip('Male Laying Pose Remy.fbx', true),
+      loadRemyActionClip('Waking Remy.fbx', true),
+    ]);
   }
+  // Plays an action exclusively (disabling walk + any other one-shot action)
+  // — `enabled`, not weight, is what's toggled, since fading weight is
+  // exactly what revealed the raw T-pose bind pose on the walk clip (see the
+  // comment in updateAvatar below). loop=false plays once and clamps on the
+  // last frame until released (wave, sit-down, wake); loop=true repeats (lie,
+  // which is a single-frame held pose).
+  function playAvatarAction(action, loop){
+    if(walkAction) walkAction.enabled = false;
+    [waveAction, sitAction, lieAction, wakeAction].forEach(a=>{ if(a && a!==action) a.enabled = false; });
+    avatarBusyAction = action;
+    if(!action) return;
+    action.enabled = true;
+    action.reset();
+    action.setLoop(loop ? THREE.LoopRepeat : THREE.LoopOnce);
+    action.clampWhenFinished = !loop;
+    action.play();
+  }
+  function releaseAvatarAction(){
+    if(avatarBusyAction){ avatarBusyAction.enabled = false; avatarBusyAction = null; }
+    avatarSitReason = null;
+    if(walkAction) walkAction.enabled = true; // walk/idle reclaims control on the next updateAvatar() tick
+  }
+
+  // Snap Remy onto a piece of furniture for a sit/lie pose. `local` is an
+  // offset in the furniture's own frame (x = sideways, y = up, z = forward),
+  // so it follows the furniture if it's been moved/rotated in arrange mode;
+  // `rotOffset` is added to the furniture's own facing.
+  // values measured in-browser against the saved layout: couch faces the TV
+  // already (rotOffset 0), hips sit toward the backrest; the lie clip runs
+  // head-to-feet along Remy's local Z, so +90° lines him up with the bed's
+  // long axis, head on the pillow end, resting on the mattress top (~0.6).
+  const COUCH_SEAT = { local:new THREE.Vector3(0, 0.15, 0.27), rotOffset:0 }; // seat cushion top is ~0.61 and deep; the sit clip was made for a lower chair, so Remy perches toward the front edge (knees at the edge, shins hanging in front) instead of sinking into the cushion
+  const BED_MATTRESS = { local:new THREE.Vector3(-0.5, 0.62, 0), rotOffset:Math.PI/2 };
+  function placeAvatarOn(obj, spec){
+    let off = spec.local.clone().applyAxisAngle(new THREE.Vector3(0,1,0), obj.rotation.y);
+    avatar.position.set(obj.position.x+off.x, off.y, obj.position.z+off.z);
+    avatar.rotation.y = obj.rotation.y + spec.rotOffset;
+    avatar.userData.waypoints = [];
+  }
+  // stand Remy back up just in front of a piece of furniture
+  function stepAvatarOffFurniture(obj, dist){
+    let fwd = new THREE.Vector3(0,0,dist).applyAxisAngle(new THREE.Vector3(0,1,0), obj.rotation.y);
+    avatar.position.set(obj.position.x+fwd.x, 0, obj.position.z+fwd.z);
+  }
+
+  // ── Sleep: Remy lies on the bed and the clock runs SLEEP_SPEED_MULT times
+  // faster (see frameStep) until the player clicks Wake up — any time they like.
+  let sleepNudgeAt = Infinity; // game time of the first 7 AM after Remy went to bed — one "Good morning" reminder fires then
+  function startSleep(){
+    state.sleeping = true;
+    { let day = Math.floor(state.gameTime/24); sleepNudgeAt = day*24+7 > state.gameTime ? day*24+7 : (day+1)*24+7; }
+    logEvent('participant_adjustment','sleep_start',{gameTime:state.gameTime});
+    document.getElementById('sleep-overlay').style.display = 'block';
+    let bed = appliances.bed;
+    if(avatar && bed){
+      placeAvatarOn(bed, BED_MATTRESS);
+      playAvatarAction(lieAction, true);
+    }
+  }
+  function endSleep(logIt){
+    if(!state.sleeping) return;
+    state.sleeping = false;
+    document.getElementById('sleep-overlay').style.display = 'none';
+    if(logIt) logEvent('participant_adjustment','wake_up',{gameTime:state.gameTime});
+    let bed = appliances.bed;
+    if(!avatar || !bed) return;
+    if(wakeAction){
+      placeAvatarOn(bed, BED_MATTRESS);
+      playAvatarAction(wakeAction, false);
+      setTimeout(()=>{
+        if(avatarBusyAction !== wakeAction) return; // player already sent Remy somewhere else
+        releaseAvatarAction();
+        stepAvatarOffFurniture(bed, 1.6);
+      }, wakeAction.getClip().duration*1000 + 300);
+    } else {
+      releaseAvatarAction();
+      stepAvatarOffFurniture(bed, 1.6);
+    }
+  }
+  document.getElementById('btn-wake').addEventListener('click', ()=>endSleep(true));
 
   // ── Zone/doorway pathfinding — 4 rooms in a ring (Bedroom-LivingRoom-
   // Bathroom-Kitchen-Bedroom); a walk between any two rooms is routed the
@@ -1994,13 +2595,33 @@ async function initScene(){
   let pendingDrAction = null; // set when a DR-tip click sends the rabbit walking over; the actual setting change fires once the rabbit arrives
   function moveAvatarTo(target){
     if(!avatar) return;
+    if(state.sleeping) return; // asleep: only the Wake up button gets Remy out of bed
+    if(state.work.away || remyInCar) return; // at work / driving: Remy isn't in the house
+    if(avatarBusyAction) releaseAvatarAction(); // interrupt a sit/lie pose if Remy's sent somewhere else mid-action; the underlying state (bath running, TV on) keeps ticking on its own, same as walking away from a running dishwasher
     let fromIdx = zoneIndexOf(avatar.position.x, avatar.position.z);
     let toIdx = zoneIndexOf(target.x, target.z);
-    avatar.userData.waypoints = pathWaypoints(fromIdx, toIdx, target);
+    // outside (driveway / charger): route through the front door on the east wall
+    const fromOut = isOutside(avatar.position.x, avatar.position.z), toOut = isOutside(target.x, target.z);
+    const LIVING = 1;
+    if(!fromOut && toOut) avatar.userData.waypoints = [...pathWaypoints(fromIdx, LIVING, FRONT_DOOR_IN), FRONT_DOOR_OUT.clone(), target.clone()];
+    else if(fromOut && !toOut) avatar.userData.waypoints = [FRONT_DOOR_OUT.clone(), FRONT_DOOR_IN.clone(), ...pathWaypoints(LIVING, toIdx, target)];
+    else if(fromOut && toOut) avatar.userData.waypoints = [target.clone()];
+    else avatar.userData.waypoints = pathWaypoints(fromIdx, toIdx, target);
   }
+  const FRONT_DOOR_IN = new THREE.Vector3(6.4, 0, -2), FRONT_DOOR_OUT = new THREE.Vector3(9.3, 0, -2.4);
+  function isOutside(x, z){ return x > HOUSE_MAX_X+0.05 || x < HOUSE_MIN_X-0.05 || z > HOUSE_MAX_Z+0.05 || z < HOUSE_MIN_Z-0.05; }
+  let remyInCar = false;
   function updateAvatar(dt){
     if(!avatar) return;
     avatarMixer.update(dt);
+    if(state.sleeping && state.gameTime >= sleepNudgeAt){
+      {
+        sleepNudgeAt = Infinity;
+        enqueueRemyToast({ stillRelevant:()=>state.sleeping, title:'Good morning!', text:"It's morning — click Wake up when you want Remy to get out of bed.", accent:'#fbbf24' });
+      }
+    }
+    if((state.done || state.gameOver) && state.sleeping) endSleep(false);
+    if(avatarBusyAction) return;
     let wps = avatar.userData.waypoints;
     let moving = wps && wps.length > 0;
     if(walkClipReady && walkAction){
@@ -2043,7 +2664,11 @@ async function initScene(){
       if(pendingApplianceId){
         let id = pendingApplianceId;
         pendingApplianceId = null;
-        selectAppliance(id);
+        if(id==='bath') onArriveBath();
+        else if(id==='tv') onArriveTv();
+        else if(id==='bed') onArriveBed();
+        else if(id==='car' || id==='bus') onArriveCar();
+        else selectAppliance(id);
       }
       if(pendingDrAction){
         let fn = pendingDrAction;
@@ -2107,7 +2732,8 @@ async function initScene(){
   // flat or fully top-down view.
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
-  controls.target.set(0, 0, 0);
+  controls.target.set(2.5, 0, -1);
+  if(PORTRAIT_START) camera.position.set(2.5+13, 22, -1-2.5); // looking west: the car/driveway sit at the bottom of a tall screen
   controls.minDistance = 14;
   controls.maxDistance = 32;
   controls.minPolarAngle = 0.2;              // ~11° from vertical — not fully overhead
@@ -2117,7 +2743,7 @@ async function initScene(){
   // the orbit target away from the house center with no way back — clamp it
   // to a small radius so the camera always has something to orbit around
   controls.addEventListener('change', ()=>{
-    const MAX_TARGET_DRIFT = 3;
+    const MAX_TARGET_DRIFT = 4.5; // wide enough to pan over to the driveway
     if (controls.target.length() > MAX_TARGET_DRIFT) controls.target.clampLength(0, MAX_TARGET_DRIFT);
   });
 
@@ -2176,6 +2802,7 @@ async function initScene(){
 
   function onResize(){
     camera.aspect = container.clientWidth/container.clientHeight;
+    fitCameraFov();
     camera.updateProjectionMatrix();
     renderer.setSize(container.clientWidth, container.clientHeight);
     labelRenderer.setSize(container.clientWidth, container.clientHeight);
@@ -2199,10 +2826,14 @@ async function initScene(){
   let hoveredId = null, selectedId = null;
 
   function setApplianceHighlight(group, amount){
+    amount *= (group.userData.highlightScale || 1); // big objects (the car) get a gentler glow
     group.traverse(o=>{
       if(o.isMesh && o.material && 'emissive' in o.material){
-        o.material.emissive.setHex(0xffffff);
-        o.material.emissiveIntensity = amount;
+        let m = o.material;
+        // remember any emissive the model shipped with (e.g. the car's lamps) so un-highlighting restores it
+        if(!m.userData.baseEmissive) m.userData.baseEmissive = { hex:m.emissive.getHex(), intensity:m.emissiveIntensity };
+        if(amount > 0){ m.emissive.setHex(0xffffff); m.emissiveIntensity = amount; }
+        else { m.emissive.setHex(m.userData.baseEmissive.hex); m.emissiveIntensity = m.userData.baseEmissive.intensity; }
       }
     });
   }
@@ -2236,6 +2867,8 @@ async function initScene(){
   let justDragged = false; // set by arrange mode below, so a drag-release doesn't also trigger a click
   renderer.domElement.addEventListener('click', (evt)=>{
     if(justDragged) return;
+    if(state.sleeping) return; // asleep: scene clicks are ignored, only the Wake up button ends sleep
+    if(state.work.away || remyInCar) return; // Remy's at work: nobody home to do anything
     updatePointerNDC(evt);
     let id = raycastAppliance();
     if(id){
@@ -2243,7 +2876,7 @@ async function initScene(){
         // send the rabbit walking over first — its panel opens on arrival
         // (see the pendingApplianceId check in updateAvatar), not immediately.
         pendingApplianceId = id;
-        moveAvatarTo(appliances[id].position);
+        moveAvatarTo(id==='car' ? CAR_DOOR_SPOT : id==='bus' ? BUS_SPOT : id==='ev' ? CHARGER_SPOT : appliances[id].position);
       } else {
         selectAppliance(id); // arrange mode: no avatar to walk, open immediately
       }
@@ -2515,7 +3148,7 @@ async function initScene(){
     });
   }
 
-  const PANEL_IDS = ['thermostat','hotwater','dishwasher','laundry','lights'];
+  const PANEL_IDS = ['thermostat','hotwater','dishwasher','laundry','lights','ev'];
   function selectAppliance(id){
     if(selectedId) setApplianceHighlight(appliances[selectedId], 0);
     selectedId = id;
@@ -2523,19 +3156,43 @@ async function initScene(){
     document.getElementById('panel-placeholder').style.display = 'none';
     PANEL_IDS.forEach(pid=>{ document.getElementById('panel-'+pid).style.display = (pid===id)?'block':'none'; });
     refreshPanel(id);
+    // phones: the panel sits below the 3D view — scroll just enough to bring it on screen
+    let panelEl = document.getElementById('panel-'+id);
+    if(panelEl && window.innerWidth < 768){
+      let r = panelEl.getBoundingClientRect();
+      if(r.bottom > window.innerHeight || r.top < 0) panelEl.scrollIntoView({ behavior:'smooth', block:'nearest' });
+    }
   }
   function refreshPanel(id){
     if(id==='thermostat'){
       document.getElementById('thermoSlider').value = state.setpoint;
-      document.getElementById('thermoReadout').textContent = state.setpoint+'°F';
+      let ts = scheduledFor('thermo');
+      document.getElementById('thermoReadout').textContent = state.setpoint+'°F' + (ts ? ' · back to '+ts.value+'°F at '+fmtHourLong(ts.at) : '');
     } else if(id==='hotwater'){
-      document.getElementById('hwReadout').textContent = 'Currently: '+(state.hwOn?'on':'off');
+      let hs = scheduledFor('hw');
+      document.getElementById('hwReadout').textContent = 'Currently: '+(state.hwOn?'on':'off') + (hs ? ' · back on at '+fmtHourLong(hs.at) : '');
     } else if(id==='dishwasher'){
-      document.getElementById('dishReadout').textContent = state.dish.running ? 'Running…' : ('Overdue clock: '+state.dish.overdueHoursRaw.toFixed(1)+' hrs');
+      let ds = scheduledFor('dish');
+      document.getElementById('dishReadout').textContent = (state.dish.running ? 'Running…' : ('Overdue clock: '+state.dish.overdueHoursRaw.toFixed(1)+' hrs')) + (ds ? ' · Scheduled to start '+fmtHourLong(ds.at) : '');
     } else if(id==='laundry'){
-      document.getElementById('laundryReadout').textContent = state.laundry.running ? 'Running…' : ('Overdue clock: '+state.laundry.overdueHoursRaw.toFixed(1)+' hrs');
+      let ls = scheduledFor('laundry');
+      document.getElementById('laundryReadout').textContent = (state.laundry.running ? 'Running…' : ('Overdue clock: '+state.laundry.overdueHoursRaw.toFixed(1)+' hrs')) + (ls ? ' · Scheduled to start '+fmtHourLong(ls.at) : '');
     } else if(id==='lights'){
       document.getElementById('lightsReadout').textContent = 'Currently: '+(state.lightsOn?'on':'off');
+    } else if(id==='ev'){
+      let pct = Math.round(100*state.ev.socKwh/EV_CAPACITY_KWH);
+      let trips = Math.floor(state.ev.socKwh/EV_COMMUTE_KWH);
+      document.getElementById('evBatteryFill').style.width = pct+'%';
+      document.getElementById('evBatteryFill').style.background = pct < 100*EV_COMMUTE_KWH/EV_CAPACITY_KWH ? 'linear-gradient(90deg,#ef4444,#f87171)' : 'linear-gradient(90deg,#22c55e,#4ade80)';
+      document.getElementById('evBatteryText').textContent = 'Battery '+pct+'% · enough for '+trips+' work trip'+(trips===1?'':'s');
+      ['now','cheap','off'].forEach(m=>document.querySelector('.ev-mode-btns [data-mode="'+m+'"]').classList.toggle('active', state.ev.mode===m));
+      let status;
+      if(state.work.away) status = 'The car is at work with Remy.';
+      else if(state.ev.charging) status = 'Charging now at '+EV_CHARGE_KW+' kW (~$'+(EV_CHARGE_KW*rateAt(state.gameTime)).toFixed(2)+' per hour at the current price).';
+      else if(state.ev.socKwh >= EV_CAPACITY_KWH-1e-6) status = 'Fully charged.';
+      else if(state.ev.mode==='cheap') status = 'Plugged in — waiting for the cheapest hours (midnight–6 AM) to start charging.';
+      else status = 'Plugged in, not charging.';
+      document.getElementById('evReadout').textContent = status;
     }
   }
   function updateLightsVisual(){
@@ -2553,7 +3210,249 @@ async function initScene(){
   document.getElementById('hwToggleBtn').addEventListener('click',()=>{ toggleHotWater(!state.hwOn); refreshPanel('hotwater'); });
   document.getElementById('dishRunBtn').addEventListener('click',()=>{ startDishwasher(); refreshPanel('dishwasher'); });
   document.getElementById('laundryRunBtn').addEventListener('click',()=>{ startLaundry(); refreshPanel('laundry'); });
+  document.querySelectorAll('.ev-mode-btns button').forEach(b=>b.addEventListener('click',()=>{ setEvChargeMode(b.dataset.mode); refreshPanel('ev'); }));
   document.getElementById('lightsToggleBtn').addEventListener('click',()=>{ toggleLights(!state.lightsOn); refreshPanel('lights'); updateLightsVisual(); });
+
+  // ── Click-and-perform actions — bath/TV/bed have no side panel; arriving
+  // at them performs the action directly (see the pendingApplianceId branch
+  // in updateAvatar above), unlike the panel-based appliances just above.
+  function onArriveBath(){
+    if(!state.bath.running) startBath(); // no pose — Remy just starts the bath and stays standing
+  }
+  // the couch is tagged 'tv': walking to it toggles the TV; turning it on sits
+  // Remy down on the couch (sit-down plays once, then holds seated), turning
+  // it off stands him back up in front of the couch.
+  function onArriveTv(){
+    toggleTv(!state.tvOn);
+    let couch = appliances.tv;
+    if(state.tvOn && sitAction && couch){
+      avatarSitReason = 'tv';
+      placeAvatarOn(couch, COUCH_SEAT);
+      playAvatarAction(sitAction, false);
+    } else {
+      releaseAvatarAction();
+      if(couch) stepAvatarOffFurniture(couch, 1.2);
+    }
+  }
+  // ── Work: Remy walks to the car, gets in and drives off; the house runs
+  // empty (clock ×AWAY_SPEED_MULT, see frameStep) until 5 PM, then the car
+  // drives back in and Remy walks inside. The sim side (leaveForWork /
+  // updateEvAndWork) owns the timing; this is only the visible part.
+  const WORK_BLOCK_TEXT = {
+    too_early: ["Too early for work", "Remy can leave for work from 7 AM (work starts at 9)."],
+    too_late:  ["Too late for work", "It's past noon — today's shift is missed. Try again tomorrow from 7 AM."],
+    done_today:["Already worked today", "Remy has already been to work today."],
+    battery:   ["Battery too low", "The car doesn't have enough charge for the trip. Charge it at the 🔌 charger first."],
+    away:      ["At work", "Remy is already at work."],
+    over:      ["", ""],
+  };
+  function onArriveCar(){
+    let why = workLeaveBlocker(state);
+    if(why){
+      let [title, text] = WORK_BLOCK_TEXT[why] || ['',''];
+      if(title) enqueueRemyToast({ title, text, accent:'#fbbf24' });
+      return;
+    }
+    openLeaveScreen();
+  }
+
+  // ── "Before you leave" screen — schedule appliances, then drive off. The
+  // game is paused while it's open. Every choice is optional; picks are only
+  // committed (and logged) when the player presses "Leave for work".
+  const leaveScreenEl = document.getElementById('leave-screen');
+  const leaveRowsEl = document.getElementById('leave-rows');
+  let leavePick = null, leaveWasPaused = false;
+  function fmtHourShort(absH){ let h=((absH%24)+24)%24; return (h%12===0?12:h%12)+(h<12?'a':'p'); }
+  function fmtHourLong(absH){ let h=((absH%24)+24)%24; return (h%12===0?12:h%12)+':00 '+(h<12?'AM':'PM'); }
+  function nextHours(){ // the next 24 full hours (not past the end of the study)
+    let first = Math.floor(state.gameTime)+1, out=[];
+    for(let h=first; h<first+24 && h<TOTAL_GAME_HOURS; h++) out.push(h);
+    return out;
+  }
+  function hourStripHtml(field, selected){
+    return '<div class="hour-strip">'+nextHours().map(h=>{
+      let hod=h%24, tier=tierAt(h), work = hod>=WORK_START_HOUR && hod<WORK_END_HOUR;
+      return '<button class="hour-btn'+(h===selected?' sel':'')+(work?' work':'')+'" data-field="'+field+'" data-hour="'+h+'" style="background:'+TOU_TIER_COLOR[tier]+'" title="'+fmtHourLong(h)+' — $'+rateAt(h).toFixed(2)+'/kWh'+(work?' (Remy at work)':'')+'">'+fmtHourShort(h)+'</button>';
+    }).join('')+'</div>';
+  }
+  function optBtn(field, value, label, active){
+    return '<button class="leave-opt'+(active?' active':'')+'" data-field="'+field+'" data-value="'+value+'">'+label+'</button>';
+  }
+  function runCostText(kwh, hours, at){
+    // the run spans `hours` from `at`; price each hour it touches
+    let cost=0; for(let i=0;i<hours;i+=0.25) cost += (kwh/hours)*0.25*rateAt(at+i);
+    return 'Runs '+(hours===1?'1 hour':hours+' hours')+' · uses '+kwh.toFixed(1)+' kWh · <b>≈ $'+cost.toFixed(2)+'</b> starting '+fmtHourLong(at);
+  }
+  function openLeaveScreen(){
+    let defaultBack = Math.floor(state.gameTime/24)*24 + WORK_END_HOUR - 1; // 4 PM today: house comfortable again when Remy gets home
+    let d = scheduledFor('dish'), l = scheduledFor('laundry');
+    leavePick = {
+      dish: d ? d.at : null, laundry: l ? l.at : null,
+      thermoOn:false, thermoAway: state.setpoint, thermoBack: defaultBack, homeSetpoint: state.setpoint,
+      hwOff:false, hwBack: defaultBack,
+      ev: state.ev.mode,
+    };
+    leaveWasPaused = state.paused;
+    state.paused = true; window.updateSpeedButtons(0);
+    renderLeaveRows();
+    leaveScreenEl.style.display = 'flex';
+  }
+  function renderLeaveRows(){
+    let P = leavePick, rows = [];
+    // dishwasher / laundry
+    [['dish','🍽️ Dishwasher',DISH_RATED_KW*DISH_NOMINAL_HOURS,DISH_NOMINAL_HOURS,state.dish.running,state.dish.overdueHoursRaw],
+     ['laundry','👕 Laundry',LAUNDRY_RATED_KW*LAUNDRY_NOMINAL_HOURS,LAUNDRY_NOMINAL_HOURS,state.laundry.running,state.laundry.overdueHoursRaw]].forEach(([k,name,kwh,hrs,running,od])=>{
+      if(!state.devices[k==='dish'?'dishwasher':'laundry']) return;
+      let html = '<div class="leave-row"><div class="leave-row-head"><span class="leave-row-name">'+name+'</span>';
+      if(running){ rows.push(html+'<span class="leave-detail" style="margin:0">Running now.</span></div></div>'); return; }
+      html += optBtn(k,'none',"Don't schedule",P[k]===null) + optBtn(k,'pick','Schedule a start time',P[k]!==null) + '</div>';
+      html += '<div class="leave-detail">Last run '+od.toFixed(0)+' hours ago.</div>';
+      if(P[k]!==null) html += hourStripHtml(k, P[k]) + '<div class="leave-detail">'+runCostText(kwh,hrs,P[k])+'</div>';
+      rows.push(html+'</div>');
+    });
+    // thermostat
+    {
+      let html = '<div class="leave-row"><div class="leave-row-head"><span class="leave-row-name">🌡️ Thermostat</span>'
+        + optBtn('thermoOn','no','Keep at '+P.homeSetpoint+'°F',!P.thermoOn) + optBtn('thermoOn','yes','Set an away temperature',P.thermoOn) + '</div>';
+      if(P.thermoOn){
+        html += '<div class="leave-detail">While Remy is out: <b id="leaveThermoVal">'+P.thermoAway+'°F</b> <input type="range" min="62" max="82" value="'+P.thermoAway+'" id="leaveThermoSlider" style="width:220px;vertical-align:middle"></div>'
+          + '<div class="leave-detail">Switch back to <b>'+P.homeSetpoint+'°F</b> at:</div>' + hourStripHtml('thermoBack', P.thermoBack)
+          + '<div class="leave-note">The household is still home, so comfort keeps counting while Remy is out.</div>';
+      }
+      rows.push(html+'</div>');
+    }
+    // hot water
+    if(state.devices.hotwater){
+      let html = '<div class="leave-row"><div class="leave-row-head"><span class="leave-row-name">🚿 Hot water</span>'
+        + optBtn('hwOff','no', state.hwOn?'Leave on':'Leave as is (off)',!P.hwOff) + optBtn('hwOff','yes','Turn off while away',P.hwOff) + '</div>';
+      if(P.hwOff) html += '<div class="leave-detail">Turn back on at:</div>' + hourStripHtml('hwBack', P.hwBack);
+      rows.push(html+'</div>');
+    }
+    // EV charging for when the car is back
+    if(state.devices.ev){
+      let pct = Math.round(100*Math.max(0,state.ev.socKwh-EV_COMMUTE_KWH)/EV_CAPACITY_KWH);
+      let html = '<div class="leave-row"><div class="leave-row-head"><span class="leave-row-name">🔌 Car charging</span>'
+        + optBtn('ev','now','⚡ Charge as soon as home',P.ev==='now') + optBtn('ev','cheap','🌙 Cheapest hours only (midnight–6 AM)',P.ev==='cheap') + optBtn('ev','off',"⏸ Don't charge",P.ev==='off') + '</div>'
+        + '<div class="leave-detail">After today\'s trip the battery will be at about '+pct+'%. Charging at '+EV_CHARGE_KW+' kW costs ~$'+(EV_CHARGE_KW*TOU_RATES_24[18]).toFixed(2)+'/hour at peak vs ~$'+(EV_CHARGE_KW*TOU_RATES_24[2]).toFixed(2)+'/hour overnight.</div>';
+      rows.push(html+'</div>');
+    }
+    leaveRowsEl.innerHTML = rows.join('');
+    let slider = document.getElementById('leaveThermoSlider');
+    if(slider) slider.addEventListener('input', e=>{ leavePick.thermoAway = +e.target.value; document.getElementById('leaveThermoVal').textContent = leavePick.thermoAway+'°F'; });
+  }
+  leaveRowsEl.addEventListener('click', evt=>{
+    let b = evt.target.closest('button'); if(!b) return;
+    let f = b.dataset.field, P = leavePick;
+    if(b.classList.contains('hour-btn')){ P[f] = +b.dataset.hour; }
+    else if(f==='dish' || f==='laundry'){
+      if(b.dataset.value==='none') P[f] = null;
+      else if(P[f]===null){ // default suggestion: the first cheapest hour available
+        let hrs = nextHours(); P[f] = hrs.find(h=>tierAt(h)==='super') ?? hrs[0];
+      }
+    }
+    else if(f==='thermoOn') P.thermoOn = b.dataset.value==='yes';
+    else if(f==='hwOff') P.hwOff = b.dataset.value==='yes';
+    else if(f==='ev') P.ev = b.dataset.value;
+    renderLeaveRows();
+  });
+  function closeLeaveScreen(){
+    leaveScreenEl.style.display = 'none';
+    state.paused = leaveWasPaused;
+    window.updateSpeedButtons(state.paused ? 0 : state.speedMultiplier);
+  }
+  document.getElementById('leave-cancel-btn').addEventListener('click', ()=>{
+    logEvent('participant_adjustment','leave_screen_cancel',{device:'car'});
+    closeLeaveScreen();
+  });
+  document.getElementById('leave-go-btn').addEventListener('click', ()=>{
+    let P = leavePick;
+    // commit schedules (each logged), then leave
+    for(const k of ['dish','laundry']){
+      if(P[k]!==null && !(k==='dish'?state.dish.running:state.laundry.running)) setSchedule(k, P[k]);
+      else clearSchedule(k);
+    }
+    if(P.thermoOn){
+      if(P.thermoAway!==state.setpoint) setThermostat(P.thermoAway);
+      setSchedule('thermo', P.thermoBack, P.homeSetpoint);
+    }
+    if(P.hwOff){
+      if(state.hwOn) toggleHotWater(false);
+      setSchedule('hw', P.hwBack);
+    }
+    setEvChargeMode(P.ev);
+    logEvent('participant_adjustment','leave_screen_confirm',{device:'car',dish_at:P.dish,laundry_at:P.laundry,thermo_away:P.thermoOn?P.thermoAway:null,thermo_back_at:P.thermoOn?P.thermoBack:null,hw_off_until:P.hwOff?P.hwBack:null,ev_mode:P.ev});
+    closeLeaveScreen();
+    departForWork();
+  });
+  function departForWork(){
+    let why = leaveForWork();
+    if(why){
+      let [title, text] = WORK_BLOCK_TEXT[why] || ['',''];
+      if(title) enqueueRemyToast({ title, text, accent:'#fbbf24' });
+      return;
+    }
+    if(selectedId==='ev') refreshPanel('ev');
+    avatar.visible = false;
+    avatar.userData.waypoints = [];
+    document.getElementById('work-overlay').style.display = 'block';
+    if(!state.devices.ev) return; // no car: Remy hops on the bus
+    remyInCar = true;
+    driveCarToWork();
+  }
+  function onWorkReturn(){
+    if(!state.devices.ev){ // back on the bus
+      avatar.position.copy(BUS_SPOT);
+      avatar.rotation.y = -Math.PI/2;
+      avatar.visible = true;
+      moveAvatarTo(new THREE.Vector3(5, 0, -3));
+      document.getElementById('work-overlay').style.display = 'none';
+      return;
+    }
+    driveCarHome(()=>{
+      avatar.position.copy(CAR_DOOR_SPOT);
+      avatar.rotation.y = 0;
+      avatar.visible = true;
+      remyInCar = false;
+      moveAvatarTo(new THREE.Vector3(5, 0, -3)); // back inside through the front door
+    });
+    document.getElementById('work-overlay').style.display = 'none';
+  }
+  // reminders + edge events for work (live layer only — never inside tickSimulation)
+  let workReminderDay = -1, workLateDay = -1;
+  const workTargetText = ()=>state.devices.ev ? 'the 🚗 car' : 'the 🚌 bus stop';
+  const stillHome = ()=>!state.work.away && state.work.wentDay !== Math.floor(state.gameTime/24) && (state.gameTime%24) < WORK_LEAVE_UNTIL;
+  function updateWorkNotifications(){
+    let day = Math.floor(state.gameTime/24), hod = state.gameTime%24;
+    let goneToday = state.work.wentDay === day;
+    if(!goneToday && !state.work.away && hod >= WORK_START_HOUR-0.5 && hod < WORK_LEAVE_UNTIL && workReminderDay !== day){
+      workReminderDay = day;
+      if(!state.devices.ev || state.ev.socKwh >= EV_COMMUTE_KWH){
+        enqueueRemyToast({ title:'Time for work!', text:"Work is 9 AM – 5 PM. Click "+workTargetText()+" to send Remy — anything left running keeps using power while he's out.", accent:'#fbbf24', stillRelevant:stillHome });
+      } else {
+        enqueueRemyToast({ title:'Time for work — battery too low!', stillRelevant:stillHome, text:'The car is at '+Math.round(100*state.ev.socKwh/EV_CAPACITY_KWH)+'%, not enough for the trip. Charge it at the 🔌 charger, then click the car.', accent:'#f87171' });
+      }
+    }
+    if(!goneToday && !state.work.away && hod >= WORK_START_HOUR+0.25 && hod < WORK_LEAVE_UNTIL && workLateDay !== day){
+      workLateDay = day;
+      enqueueRemyToast({ title:'Running late!', text:"Remy should be at work by now — click "+workTargetText()+" to go.", accent:'#f87171', stillRelevant:stillHome });
+    }
+    if(state.workJustMissed){
+      state.workJustMissed = false;
+      enqueueRemyToast({ title:'Missed work', text:"It's past noon, so Remy missed work today.", accent:'#f87171' });
+    }
+    if(state.workJustReturned){
+      state.workJustReturned = false;
+      onWorkReturn();
+      let modeText = state.ev.mode==='now' ? 'it will start charging right away' : state.ev.mode==='cheap' ? 'it will charge in the cheapest hours (midnight–6 AM)' : 'charging is switched off';
+      if(!state.devices.ev) enqueueRemyToast({ title:"Remy's home!", text:'Back from work on the bus.', accent:'#4ade80' });
+      else enqueueRemyToast({ title:"Remy's home!", text:'The car is at '+Math.round(100*state.ev.socKwh/EV_CAPACITY_KWH)+'% — '+modeText+'. Change this at the 🔌 charger.', accent:'#4ade80' });
+    }
+    if(state.done || state.gameOver) document.getElementById('work-overlay').style.display = 'none';
+  }
+
+  function onArriveBed(){
+    startSleep(); // the player can put Remy to bed at any hour and wake him whenever they like
+  }
 
   // ══════════════════════════════════════════════════════════════════════
   // Guided tutorial — runs every session, before `gameStarted` ever flips
@@ -2564,14 +3463,14 @@ async function initScene(){
   // simulated/fake interaction) — "try it yourself", not just "watch me".
   // ══════════════════════════════════════════════════════════════════════
   const TUTORIAL_DEVICE_STEPS = [
-    { id:'lights',      emoji:'💡', title:'Lights',      text:"Hi, I'm Sparky! I'll help you learn the ropes around here. Let's start simple — see that glowing lamp? Click it, then press Toggle to turn the lights on or off!", voice:'sparky_lights.mp3' },
-    { id:'thermostat', emoji:'🌡️', title:'Thermostat', text:"Nice work! Now let's check the thermostat. Click it, then drag the slider to change the temperature!", voice:'sparky_thermostat.mp3' },
-    { id:'hotwater',    emoji:'🚿', title:'Hot Water',   text:"Great job! Next up is the hot water tank. Click it, then press Toggle to turn it on or off!", voice:'sparky_hotwater.mp3' },
-    { id:'dishwasher',  emoji:'🍽️', title:'Dishwasher',  text:"You're getting good at this! Click the glowing dishwasher, then press Run now to start washing dishes!", voice:'sparky_dishwasher.mp3' },
-    { id:'laundry',     emoji:'👕', title:'Laundry',     text:"Almost done! Click the washing machine, then press Run now to start a load!", voice:'sparky_laundry.mp3' },
+    { id:'lights',      emoji:'💡', title:'Lights',      text:"Hi, I'm Remy! I'll help you learn the ropes around here. Let's start simple — see that glowing lamp? Click it, then press Toggle to turn the lights on or off!", voice:'remy_lights.mp3' },
+    { id:'thermostat', emoji:'🌡️', title:'Thermostat', text:"Nice work! Now let's check the thermostat. Click it, then drag the slider to change the temperature!", voice:'remy_thermostat.mp3' },
+    { id:'hotwater',    emoji:'🚿', title:'Hot Water',   text:"Great job! Next up is the hot water tank. Click it, then press Toggle to turn it on or off!", voice:'remy_hotwater.mp3' },
+    { id:'dishwasher',  emoji:'🍽️', title:'Dishwasher',  text:"You're getting good at this! Click the glowing dishwasher, then press Run now to start washing dishes!", voice:'remy_dishwasher.mp3' },
+    { id:'laundry',     emoji:'👕', title:'Laundry',     text:"Almost done! Click the washing machine, then press Run now to start a load!", voice:'remy_laundry.mp3' },
   ];
-  const TUTORIAL_MOVE_STEP = TUTORIAL_DEVICE_STEPS.length; // one extra step, after all the devices
-  const TUTORIAL_MOVE_VOICE = 'sparky_move.mp3';
+  let TUTORIAL_MOVE_STEP = TUTORIAL_DEVICE_STEPS.length; // one extra step, after all the devices
+  const TUTORIAL_MOVE_VOICE = 'remy_move.mp3';
   // Two more callout steps after the move step, pointing at the comfort bar
   // and the rate-schedule strip — these are 2D HUD/panel elements, not 3D
   // appliances, so they anchor to the target DOM element's own bounding box
@@ -2579,12 +3478,12 @@ async function initScene(){
   // on a simple "Got it" dismissal since there's no device interaction to
   // gate on for a piece of UI you just look at.
   const TUTORIAL_UI_STEPS = [
-    { targetEl:'hud-comfort-stat', emoji:'😊', title:'Comfort score', text:"See this bar? It shows how comfortable your household is right now. Hover over it anytime for the exact number!", voice:'sparky_comfort.mp3' },
-    { targetEl:'rate-strip', emoji:'⚡', title:'Electricity rates', text:"Next up — electricity prices change throughout the day. Blue hours are cheapest, gray is regular, and red is most expensive. Try to run things during the blue hours to save money!", voice:'sparky_rate.mp3' },
-    { targetEl:'annual-savings-box', emoji:'💰', title:'Yearly savings estimate', text:"One more thing — this box estimates how much you'd save in a year compared to a typical household, based on how you're playing so far. It updates as you go, so check back often!", voice:'sparky_savings.mp3' },
+    { targetEl:'hud-comfort-stat', emoji:'😊', title:'Comfort score', text:"See this bar? It shows how comfortable your household is right now. Hover over it anytime for the exact number!", voice:'remy_comfort.mp3' },
+    { targetEl:'rate-strip', emoji:'⚡', title:'Electricity rates', text:"Next up — electricity prices change throughout the day. Blue hours are cheapest, gray is regular, and red is most expensive. Try to run things during the blue hours to save money!", voice:'remy_rate.mp3' },
+    { targetEl:'annual-savings-box', emoji:'💰', title:'Yearly savings estimate', text:"One more thing — this box estimates how much you'd save in a year compared to a typical household, based on how you're playing so far. It updates as you go, so check back often!", voice:'remy_savings.mp3' },
   ];
-  const TUTORIAL_UI_STEP_START = TUTORIAL_MOVE_STEP + 1;
-  const TUTORIAL_TOTAL_STEPS = TUTORIAL_UI_STEP_START + TUTORIAL_UI_STEPS.length;
+  let TUTORIAL_UI_STEP_START = TUTORIAL_MOVE_STEP + 1;
+  let TUTORIAL_TOTAL_STEPS = TUTORIAL_UI_STEP_START + TUTORIAL_UI_STEPS.length;
   let tutorialStepIndex = -1; // -1 = not running yet
   let tutorialMoveArmed = false; // true once a walk has been started specifically for the move step, see the click handler + updateAvatar above
 
@@ -2606,50 +3505,54 @@ async function initScene(){
   const tutorialVoiceEl = document.getElementById('tutorial-voice'); // module scope can't see the classic-script `tutorialVoice` const, so grab it directly here
   function playTutorialVoice(file){
     if(!file) return;
-    tutorialVoiceEl.src = 'UI_Assets/Sounds/tutorial_voice/' + file;
+    tutorialVoiceEl.src = 'UI_Assets/Sounds/remy_tutorial/' + file;
     tutorialVoiceEl.play().catch(()=>{}); // ignore — only fails outside a user gesture, and every step advance is gesture-triggered
   }
   // shared with the live-game notification toasts below (folder defaults to
   // the tutorial's own, so playTutorialVoice above needs no changes)
-  function playSparkyVoice(file, folder){
+  function playRemyVoice(file, folder){
     if(!file) return;
-    tutorialVoiceEl.src = 'UI_Assets/Sounds/' + (folder||'tutorial_voice') + '/' + file;
+    tutorialVoiceEl.src = 'UI_Assets/Sounds/' + (folder||'remy_tutorial') + '/' + file;
     tutorialVoiceEl.play().catch(()=>{});
   }
 
   // ══════════════════════════════════════════════════════════════════════
-  // Sparky's live-game notification toasts — DR events, rate-tier changes,
+  // Remy's live-game notification toasts — DR events, rate-tier changes,
   // overdue-device reminders (see updateLiveNotifications() further down,
   // in the render loop section, which is the only caller of
-  // enqueueSparkyToast). One-at-a-time queue so multiple notifications
+  // enqueueRemyToast). One-at-a-time queue so multiple notifications
   // firing close together don't visually overlap.
   // ══════════════════════════════════════════════════════════════════════
-  const sparkyToastEl = document.getElementById('sparky-toast');
-  const sparkyToastPortraitEl = document.getElementById('sparky-toast-portrait');
-  const sparkyToastTitleEl = document.getElementById('sparky-toast-title');
-  const sparkyToastTextEl = document.getElementById('sparky-toast-text');
-  let sparkyToastQueue = [];
-  let sparkyToastActive = false;
-  function enqueueSparkyToast(item){
-    sparkyToastQueue.push(item);
-    pumpSparkyToastQueue();
+  const remyToastEl = document.getElementById('remy-toast');
+  const remyToastPortraitEl = document.getElementById('remy-toast-portrait');
+  const remyToastTitleEl = document.getElementById('remy-toast-title');
+  const remyToastTextEl = document.getElementById('remy-toast-text');
+  let remyToastQueue = [];
+  let remyToastActive = false;
+  function enqueueRemyToast(item){
+    remyToastQueue.push(item);
+    pumpRemyToastQueue();
   }
-  function pumpSparkyToastQueue(){
-    if(sparkyToastActive || !sparkyToastQueue.length) return;
-    let item = sparkyToastQueue.shift();
-    sparkyToastActive = true;
-    sparkyToastEl.style.setProperty('--sparky-accent', item.accent || '#fbbf24');
-    sparkyToastTitleEl.textContent = item.title;
-    sparkyToastTextEl.textContent = item.text;
-    sparkyToastEl.style.display = 'flex';
-    requestAnimationFrame(()=>sparkyToastEl.classList.add('show')); // one frame so the display:flex takes hold before the transition starts
-    playSparkyVoice(item.voiceFile, item.voiceFolder);
+  function pumpRemyToastQueue(){
+    if(remyToastActive) return;
+    // drop queued toasts that stopped being true while they waited (e.g. a
+    // "time for work" reminder when Remy has already left)
+    while(remyToastQueue.length && remyToastQueue[0].stillRelevant && !remyToastQueue[0].stillRelevant()) remyToastQueue.shift();
+    if(!remyToastQueue.length) return;
+    let item = remyToastQueue.shift();
+    remyToastActive = true;
+    remyToastEl.style.setProperty('--remy-accent', item.accent || '#fbbf24');
+    remyToastTitleEl.textContent = item.title;
+    remyToastTextEl.textContent = item.text;
+    remyToastEl.style.display = 'flex';
+    requestAnimationFrame(()=>remyToastEl.classList.add('show')); // one frame so the display:flex takes hold before the transition starts
+    playRemyVoice(item.voiceFile, item.voiceFolder);
     setTimeout(()=>{
-      sparkyToastEl.classList.remove('show');
+      remyToastEl.classList.remove('show');
       setTimeout(()=>{
-        sparkyToastEl.style.display = 'none';
-        sparkyToastActive = false;
-        pumpSparkyToastQueue();
+        remyToastEl.style.display = 'none';
+        remyToastActive = false;
+        pumpRemyToastQueue();
       }, 300); // matches the CSS transition duration
     }, 6000);
   }
@@ -2732,7 +3635,7 @@ async function initScene(){
       document.getElementById('dr-event-title').textContent = 'Power-saving window started!';
       document.getElementById('dr-event-subtitle').textContent = "Electricity use matters right now — here's what to do:";
       document.getElementById('dr-event-tips').innerHTML = drApplianceTips();
-      playSparkyVoice('sparky_dr_start.mp3', 'sparky_notify');
+      playRemyVoice('remy_dr_start.mp3', 'remy_notify');
     } else {
       let credit = data.credit; // credit IS the dollar amount added to state.drSavings — 2/1/0
       document.getElementById('dr-event-emoji').textContent = credit>=2 ? '🎉' : credit>0 ? '👍' : '⏰';
@@ -2743,7 +3646,7 @@ async function initScene(){
         ? "Nice effort! You cut back enough to earn a $1.00 bonus this time."
         : "No bonus this time (that would've been $2.00) — there's another chance later. Watch for the next power-saving window!";
       document.getElementById('dr-event-tips').innerHTML = '';
-      playSparkyVoice(credit>=2?'sparky_dr_full.mp3':credit>0?'sparky_dr_partial.mp3':'sparky_dr_missed.mp3', 'sparky_notify');
+      playRemyVoice(credit>=2?'remy_dr_full.mp3':credit>0?'remy_dr_partial.mp3':'remy_dr_missed.mp3', 'remy_notify');
     }
     drEventScreenEl.style.display = 'flex';
   }
@@ -2767,7 +3670,7 @@ async function initScene(){
     } else if(tutorialStepIndex === TUTORIAL_MOVE_STEP){
       tutEmojiEl.textContent = '🚶';
       tutTitleEl.textContent = 'Get moving!';
-      tutTextEl.textContent = 'One more thing — click anywhere on the floor, and Remy will walk right there!';
+      tutTextEl.textContent = 'One more thing — click anywhere on the floor, and I\'ll walk right there!';
       tutProgressEl.textContent = `Step ${TUTORIAL_MOVE_STEP+1} of ${TUTORIAL_TOTAL_STEPS}`;
       tutStepCard.style.display = 'flex';
       playTutorialVoice(TUTORIAL_MOVE_VOICE);
@@ -2803,9 +3706,52 @@ async function initScene(){
   document.getElementById('laundryRunBtn').addEventListener('click', ()=>tutorialCheckDeviceAction('laundry'));
   document.getElementById('lightsToggleBtn').addEventListener('click', ()=>tutorialCheckDeviceAction('lights'));
 
+  // ── remove appliances the household doesn't have (start-screen checklist,
+  // applyHouseChoice in the classic script): hidden, not clickable, dropped
+  // from the tutorial. The couch stays as furniture when there's no TV.
+  function hideFromHouse(obj){ if(!obj) return; obj.visible = false; obj.traverse(o=>{ if(o.isCSS2DObject){ o.visible = false; o.element.style.display = 'none'; } }); }
+  function disableApplianceClicks(id){
+    for(let i=applianceMeshes.length-1; i>=0; i--) if(applianceMeshes[i].userData.applianceId===id) applianceMeshes.splice(i,1);
+    let obj = appliances[id]; if(obj) obj.traverse(o=>{ if(o.isCSS2DObject){ o.visible = false; o.element.style.display = 'none'; } });
+  }
+  let houseAppliancesApplied = false;
+  window.applyHouseAppliances = function(){
+    if(houseAppliancesApplied || ARRANGE_MODE) return;
+    houseAppliancesApplied = true;
+    const D = state.devices;
+    for(const id of ['hotwater','dishwasher','laundry','bath']) if(!D[id]){ disableApplianceClicks(id); hideFromHouse(appliances[id]); }
+    if(!D.tv){ disableApplianceClicks('tv'); hideFromHouse(placeables.tv); }
+    if(!D.ev){
+      disableApplianceClicks('car'); disableApplianceClicks('ev');
+      hideFromHouse(car); hideFromHouse(appliances.ev); if(chargeCable) chargeCable.visible = false;
+      busStop.visible = true;
+      busStop.traverse(o=>{ if(o.isCSS2DObject){ o.visible = true; o.element.style.display = ''; } });
+      applianceMeshes.push(...busClickMeshes);
+    }
+    for(let i=TUTORIAL_DEVICE_STEPS.length-1; i>=0; i--) if(D[TUTORIAL_DEVICE_STEPS[i].id]===false) TUTORIAL_DEVICE_STEPS.splice(i,1);
+    TUTORIAL_MOVE_STEP = TUTORIAL_DEVICE_STEPS.length;
+    TUTORIAL_UI_STEP_START = TUTORIAL_MOVE_STEP + 1;
+    TUTORIAL_TOTAL_STEPS = TUTORIAL_UI_STEP_START + TUTORIAL_UI_STEPS.length;
+  };
+  if(houseChoiceApplied) window.applyHouseAppliances(); // player started before the 3D scene finished loading
   document.getElementById('start-btn').addEventListener('click', ()=>{
-    tutorialStepIndex = 0;
-    showTutorialStep();
+    function beginTutorial(){ tutorialStepIndex = 0; showTutorialStep(); }
+    // Remy introduces the game with a quick greeting gesture, then guides
+    // the tutorial himself. #start-screen is already hidden by
+    // the classic script's own start-btn listener (registered first) by the
+    // time this runs, so the 3D scene behind it — Remy included — is visible.
+    if(avatar && waveAction){
+      let caption = document.getElementById('remy-intro-caption');
+      playAvatarAction(waveAction, false);
+      caption.style.display = 'block';
+      setTimeout(()=>{
+        caption.style.display = 'none';
+        releaseAvatarAction();
+        beginTutorial();
+      }, 2200);
+    } else {
+      beginTutorial();
+    }
   });
   document.getElementById('tutorial-outro-btn').addEventListener('click', ()=>{
     document.getElementById('tutorial-outro').style.display = 'none';
@@ -2894,7 +3840,7 @@ async function initScene(){
 
   // ── always-visible rate/DR/cost-breakdown panel — reads the same state
   // fields the HUD and benchmark math already use, no new formulas ──
-  const COST_ROWS = [['HVAC','hvac'],['Hot Water','hw'],['Dishwasher','dish'],['Laundry','laundry'],['Lights','lights']];
+  const COST_ROWS = [['HVAC','hvac'],['Hot Water','hw','hotwater'],['Dishwasher','dish','dishwasher'],['Laundry','laundry','laundry'],['Lights','lights'],['EV Charging','ev','ev']];
   function updateInfoPanel(){
     let rate = rateAt(state.gameTime), tier = tierAt(state.gameTime);
     document.getElementById('info-rate').textContent = '$'+rate.toFixed(2)+'/kWh · '+TOU_LABEL[tier];
@@ -2910,7 +3856,7 @@ async function initScene(){
       banner.style.display = 'none';
     }
 
-    document.getElementById('cost-breakdown').innerHTML = COST_ROWS.map(([label,key])=>
+    document.getElementById('cost-breakdown').innerHTML = COST_ROWS.filter(r=>!r[2]||state.devices[r[2]]).map(([label,key])=>
       '<div class="cost-row"><span>'+label+'</span><span class="cost-amount">$'+(state.costByDevice[key]||0).toFixed(2)+'</span></div>'
     ).join('');
 
@@ -2948,7 +3894,7 @@ async function initScene(){
   }
 
   // ══════════════════════════════════════════════════════════════════════
-  // Live-game Sparky notifications — DR events, rate-tier changes, overdue
+  // Live-game Remy notifications — DR events, rate-tier changes, overdue
   // devices. IMPORTANT: this is only ever called from the live animate()
   // loop below (gated by `gameStarted`, same as frameStep()), never from
   // tickSimulation()/updateDrWindow()/applyComfortTick() themselves — those
@@ -2959,14 +3905,14 @@ async function initScene(){
   // function's closure, never touched by benchmark runs.
   // ══════════════════════════════════════════════════════════════════════
   const TIER_LEAD_HOURS = 0.25; // announce a rate change 15 (game) minutes ahead
-  const TIER_VOICE = { super:'sparky_tier_super.mp3', off:'sparky_tier_off.mp3', peak:'sparky_tier_peak.mp3' };
+  const TIER_VOICE = { super:'remy_tier_super.mp3', off:'remy_tier_off.mp3', peak:'remy_tier_peak.mp3' };
   const TIER_TITLE = { super:'Cheapest rates soon', off:'Regular pricing soon', peak:'Peak pricing soon' };
   const TIER_TEXT = {
     super:"Good news — the cheapest electricity of the day starts in fifteen minutes! Great time to run appliances.",
     off:"Just a heads up — regular pricing starts in fifteen minutes.",
     peak:"Heads up — peak pricing starts in fifteen minutes! Electricity is about to get expensive, so now's a great time to ease off.",
   };
-  const OVERDUE_VOICE = { thermostat:'sparky_overdue_thermostat.mp3', hotwater:'sparky_overdue_hotwater.mp3', dishwasher:'sparky_overdue_dishwasher.mp3', laundry:'sparky_overdue_laundry.mp3', lights:'sparky_overdue_lights.mp3' };
+  const OVERDUE_VOICE = { thermostat:'remy_overdue_thermostat.mp3', hotwater:'remy_overdue_hotwater.mp3', dishwasher:'remy_overdue_dishwasher.mp3', laundry:'remy_overdue_laundry.mp3', lights:'remy_overdue_lights.mp3' };
   const OVERDUE_TEXT = {
     thermostat:"Your thermostat comfort is slipping — the temperature's drifted pretty far from comfortable. Might be worth adjusting it.",
     hotwater:"Hot water comfort is getting low — folks might want a warm shower soon. Consider turning it back on.",
@@ -2996,9 +3942,9 @@ async function initScene(){
       liveLastAnnouncedTier = upcomingTier; // seed silently — don't announce the tier already in progress at game start
     } else if(upcomingTier !== liveLastAnnouncedTier){
       liveLastAnnouncedTier = upcomingTier;
-      enqueueSparkyToast({
+      enqueueRemyToast({
         accent:TOU_TIER_COLOR[upcomingTier], title:TIER_TITLE[upcomingTier], text:TIER_TEXT[upcomingTier],
-        voiceFile:TIER_VOICE[upcomingTier], voiceFolder:'sparky_notify',
+        voiceFile:TIER_VOICE[upcomingTier], voiceFolder:'remy_notify',
       });
     }
 
@@ -3008,9 +3954,9 @@ async function initScene(){
       let low = state[scoreKey] < 60;
       if(low && !liveOverdueNotified[id]){
         liveOverdueNotified[id] = true;
-        enqueueSparkyToast({
+        enqueueRemyToast({
           accent:'#fbbf24', title:APPLIANCE_LABELS[id].name+' needs attention', text:OVERDUE_TEXT[id],
-          voiceFile:OVERDUE_VOICE[id], voiceFolder:'sparky_notify',
+          voiceFile:OVERDUE_VOICE[id], voiceFolder:'remy_notify',
         });
       } else if(!low && liveOverdueNotified[id]){
         liveOverdueNotified[id] = false; // recovered — re-arm for next time it drops below 60
@@ -3070,7 +4016,11 @@ async function initScene(){
     requestAnimationFrame(animate);
     let dt = Math.min(clock.getDelta(), 0.1); // clamp so a tab-background hitch can't make the avatar teleport
     if(gameStarted) frameStep(performance.now()); // the real Phase A tick loop — drives state.gameTime forward; held off until the start screen is dismissed
-    if(gameStarted) updateLiveNotifications(); // Sparky's DR/rate-tier/overdue toasts — same gate as frameStep, never fires during the tutorial
+    if(gameStarted) updateLiveNotifications(); // Remy's DR/rate-tier/overdue toasts — same gate as frameStep, never fires during the tutorial
+    if(gameStarted && avatar) updateWorkNotifications();
+    updateCar(dt);
+    updateChargerVisual();
+    if(selectedId==='ev') refreshPanel('ev');
     updateHud();
     maybeShowEndScreen();
     maybeShowDayEndScreen();

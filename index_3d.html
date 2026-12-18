@@ -175,6 +175,9 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
 .game-btn-secondary{font-family:'Fredoka',sans-serif;background:transparent;color:rgba(255,255,255,0.55);border:none;padding:13px 18px;min-height:44px;font-size:15px;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px;margin:4px;display:block}
 .game-btn-secondary:hover{color:rgba(255,255,255,0.8)}
 .game-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #15803d}
+/* start buttons stay disabled until the 3D house (and the tutorial) has loaded */
+.game-btn:disabled{background:#334155;color:#cbd5e1;box-shadow:none;cursor:wait;transform:none;font-size:18px}
+.game-btn-secondary:disabled{visibility:hidden}
 .game-btn.secondary{background:linear-gradient(180deg,#60a5fa,#3b82f6);box-shadow:0 4px 0 #1d4ed8, 0 6px 14px rgba(0,0,0,0.3)}
 .overlay-stats{display:flex;flex-direction:column;gap:8px;margin:18px 0;text-align:left;background:rgba(0,0,0,0.22);border-radius:14px;padding:16px 18px}
 .overlay-stat-row{display:flex;justify-content:space-between;font-size:17px;color:rgba(255,255,255,0.8)}
@@ -314,8 +317,8 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
       </div>
       <div class="house-pick-note">Untick anything you don't have and it's left out of the house. No car? Remy takes the bus to work.</div>
     </div>
-    <button class="game-btn" id="start-btn">Let's go! →</button>
-    <button class="game-btn-secondary" id="skip-tutorial-btn">Skip tutorial</button>
+    <button class="game-btn" id="start-btn" disabled>Loading the house…</button>
+    <button class="game-btn-secondary" id="skip-tutorial-btn" disabled>Skip tutorial</button>
   </div>
 </div>
 
@@ -1543,7 +1546,16 @@ const statusEl = document.getElementById('scene-status');
 if(!window.WebGLRenderingContext){
   statusEl.textContent = 'WebGL not supported in this browser — 3D room cannot render.';
 } else {
+  // show download progress on the (disabled) start button while the house loads
+  let loadPct = 0; // files are queued as loading goes, so the raw ratio can dip — only ever count up
+  THREE.DefaultLoadingManager.onProgress = (url, loaded, total)=>{
+    let b = document.getElementById('start-btn');
+    loadPct = Math.max(loadPct, Math.min(99, Math.round(100*loaded/Math.max(total, 40))));
+    if(b && b.disabled) b.textContent = 'Loading the house… ' + loadPct + '%';
+  };
   initScene().catch(err=>{
+    let b = document.getElementById('start-btn');
+    if(b){ b.textContent = "Couldn't load — please refresh the page"; }
     statusEl.textContent = 'Failed to initialize 3D scene: ' + err.message;
     console.error(err);
   });
@@ -3757,6 +3769,12 @@ async function initScene(){
     document.getElementById('tutorial-outro').style.display = 'none';
     gameStarted = true; // the real 3-day clock/cost starts now, not before
   });
+  // everything the start buttons need now exists — let the player in. (Before
+  // this, an early click hid the start screen but never started the tutorial.)
+  {
+    let sb = document.getElementById('start-btn'), kb = document.getElementById('skip-tutorial-btn');
+    sb.disabled = false; kb.disabled = false; sb.textContent = "Let's go! →";
+  }
 
   // bouncing pointer + pulsing glow on whichever device the current step
   // targets — reuses the exact same screen-projection math as the

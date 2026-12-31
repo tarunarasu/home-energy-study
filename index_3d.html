@@ -462,7 +462,7 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
   </div>
 </div>
 <div id="game-layout">
-  <div id="scene-container"><div id="remy-menu" style="display:none"><button data-act="dance">💃 Dance</button><button data-act="wave">👋 Wave</button><button data-act="stop">✋ Stop dancing</button></div><div id="scene-status">loading…</div><div id="css2d-layer"></div>
+  <div id="scene-container"><div id="remy-menu" style="display:none"><button data-act="dance">💃 Dance</button><button data-act="wave">👋 Wave</button></div><div id="scene-status">loading…</div><div id="css2d-layer"></div>
     <div id="tutorial-step-card" style="display:none">
       <div class="tut-card-body">
         <div class="tut-guide-name">Remy</div>
@@ -2992,6 +2992,13 @@ async function initScene(){
     raycaster.setFromCamera(pointerNDC, camera);
     return raycaster.intersectObject(avatarHit, false).length > 0;
   }
+  // menu moves play once, then Remy goes back to standing
+  let remyMenuAction = null;
+  if(avatarMixer) avatarMixer.addEventListener('finished', e=>{
+    if(e.action !== remyMenuAction) return;
+    remyMenuAction = null;
+    if(avatarBusyAction === e.action) releaseAvatarAction();
+  });
   function closeRemyMenu(){ remyMenuEl.style.display = 'none'; }
   function openRemyMenu(evt){
     let r = container.getBoundingClientRect();
@@ -3009,24 +3016,27 @@ async function initScene(){
     if(act === 'dance'){
       if(!danceAction){ enqueueRemyToast({ title:'Warming up…', text:'Remy is still stretching — try again in a few seconds.', accent:'#a78bfa' }); if(window.loadRemyDance) window.loadRemyDance(); return; }
       pendingApplianceId = null; avatar.userData.waypoints = [];
-      playAvatarAction(danceAction, true); // keeps dancing until he's sent somewhere else
+      remyMenuAction = danceAction; playAvatarAction(danceAction, false); // one run of the move, then back to standing
       logEvent('remy_interaction','dance',{});
     } else if(act === 'wave' && waveAction){
       pendingApplianceId = null; avatar.userData.waypoints = [];
-      playAvatarAction(waveAction, false);
+      remyMenuAction = waveAction; playAvatarAction(waveAction, false);
       logEvent('remy_interaction','wave',{});
-    } else if(act === 'stop'){
-      if(avatarBusyAction === danceAction) releaseAvatarAction();
     }
   });
+  // a drag (rotating/panning the camera) ends in a click event too — ignore
+  // any click whose pointer moved more than a few pixels since it went down
+  let downXY = null;
+  renderer.domElement.addEventListener('pointerdown', (evt)=>{ downXY = [evt.clientX, evt.clientY]; });
+  const wasCameraDrag = (evt)=> downXY && Math.hypot(evt.clientX-downXY[0], evt.clientY-downXY[1]) > 8;
   renderer.domElement.addEventListener('click', (evt)=>{
     if(justDragged) return;
+    if(wasCameraDrag(evt)) return;
     if(remyMenuEl.style.display === 'flex'){ closeRemyMenu(); return; } // first tap elsewhere just closes the menu
     if(state.sleeping) return; // asleep: scene clicks are ignored, only the Wake up button ends sleep
     if(state.work.away || remyInCar) return; // Remy's at work: nobody home to do anything
     updatePointerNDC(evt);
     if(!ARRANGE_MODE && raycastRemy() && !avatarSitReason){
-      remyMenuEl.querySelector('[data-act="stop"]').style.display = (danceAction && avatarBusyAction === danceAction) ? '' : 'none';
       openRemyMenu(evt); return;
     }
     let id = raycastAppliance();

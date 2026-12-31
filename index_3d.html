@@ -397,7 +397,7 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
 <div class="game-overlay" id="leave-screen" style="display:none">
   <div class="overlay-card leave-card">
     <div class="overlay-title leave-title">💼 Before Remy leaves…</div>
-    <div class="overlay-subtitle leave-subtitle">Work is 9 AM – 5 PM. Schedule anything you want to run while he's out — or later. Each hour is colored by price: <span class="lp lp-super">cheapest</span> <span class="lp lp-off">regular</span> <span class="lp lp-peak">peak</span></div>
+    <div class="overlay-subtitle leave-subtitle">Work is 9 AM – 5 PM. Anything left on keeps running while Remy is out. Choose what to leave on:</div>
     <div id="leave-rows"></div>
     <div class="leave-actions">
       <button class="game-btn" id="leave-go-btn">Leave for work 💼</button>
@@ -554,7 +554,6 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
       <div class="ev-battery"><div class="ev-battery-fill" id="evBatteryFill"></div><span id="evBatteryText"></span></div>
       <div class="ev-mode-btns">
         <button id="evModeNow" data-mode="now">⚡ Charge now</button>
-        <button id="evModeCheap" data-mode="cheap">🌙 Cheapest hours only<br><small>(midnight–6 AM)</small></button>
         <button id="evModeOff" data-mode="off">⏸ Don't charge</button>
       </div>
       <div class="panel-readout" id="evReadout"></div>
@@ -3289,7 +3288,7 @@ async function initScene(){
       document.getElementById('evBatteryFill').style.width = pct+'%';
       document.getElementById('evBatteryFill').style.background = pct < 100*EV_COMMUTE_KWH/EV_CAPACITY_KWH ? 'linear-gradient(90deg,#ef4444,#f87171)' : 'linear-gradient(90deg,#22c55e,#4ade80)';
       document.getElementById('evBatteryText').textContent = 'Battery '+pct+'% · enough for '+trips+' work trip'+(trips===1?'':'s');
-      ['now','cheap','off'].forEach(m=>document.querySelector('.ev-mode-btns [data-mode="'+m+'"]').classList.toggle('active', state.ev.mode===m));
+      ['now','off'].forEach(m=>document.querySelector('.ev-mode-btns [data-mode="'+m+'"]').classList.toggle('active', state.ev.mode===m));
       let status;
       if(state.work.away) status = 'The car is at work with Remy.';
       else if(state.ev.charging) status = 'Charging now at '+EV_CHARGE_KW+' kW (~$'+(EV_CHARGE_KW*rateAt(state.gameTime)).toFixed(2)+' per hour at the current price).';
@@ -3368,34 +3367,14 @@ async function initScene(){
   let leavePick = null, leaveWasPaused = false;
   function fmtHourShort(absH){ let h=((absH%24)+24)%24; return (h%12===0?12:h%12)+(h<12?'a':'p'); }
   function fmtHourLong(absH){ let h=((absH%24)+24)%24; return (h%12===0?12:h%12)+':00 '+(h<12?'AM':'PM'); }
-  function nextHours(){ // the next 24 full hours (not past the end of the study)
-    let first = Math.floor(state.gameTime)+1, out=[];
-    for(let h=first; h<first+24 && h<TOTAL_GAME_HOURS; h++) out.push(h);
-    return out;
-  }
-  function hourStripHtml(field, selected){
-    return '<div class="hour-strip">'+nextHours().map(h=>{
-      let hod=h%24, tier=tierAt(h), work = hod>=WORK_START_HOUR && hod<WORK_END_HOUR;
-      return '<button class="hour-btn'+(h===selected?' sel':'')+(work?' work':'')+'" data-field="'+field+'" data-hour="'+h+'" style="background:'+TOU_TIER_COLOR[tier]+'" title="'+fmtHourLong(h)+' — $'+rateAt(h).toFixed(2)+'/kWh'+(work?' (Remy at work)':'')+'">'+fmtHourShort(h)+'</button>';
-    }).join('')+'</div>';
-  }
   function optBtn(field, value, label, active){
     return '<button class="leave-opt'+(active?' active':'')+'" data-field="'+field+'" data-value="'+value+'">'+label+'</button>';
   }
-  function runCostText(kwh, hours, at){
-    // the run spans `hours` from `at`; price each hour it touches
-    let cost=0; for(let i=0;i<hours;i+=0.25) cost += (kwh/hours)*0.25*rateAt(at+i);
-    return 'Runs '+(hours===1?'1 hour':hours+' hours')+' · uses '+kwh.toFixed(1)+' kWh · <b>≈ $'+cost.toFixed(2)+'</b> starting '+fmtHourLong(at);
-  }
+  // ── "Before you leave": a plain on/off check of what's running. No
+  // scheduling and no price hints — the player decides what to leave on.
+  // Picks apply (and are logged) only when they press "Leave for work".
   function openLeaveScreen(){
-    let defaultBack = Math.floor(state.gameTime/24)*24 + WORK_END_HOUR - 1; // 4 PM today: house comfortable again when Remy gets home
-    let d = scheduledFor('dish'), l = scheduledFor('laundry');
-    leavePick = {
-      dish: d ? d.at : null, laundry: l ? l.at : null,
-      thermoOn:false, thermoAway: state.setpoint, thermoBack: defaultBack, homeSetpoint: state.setpoint,
-      hwOff:false, hwBack: defaultBack,
-      ev: state.ev.mode,
-    };
+    leavePick = { setpoint: state.setpoint, hw: state.hwOn, lights: state.lightsOn, tv: state.tvOn };
     leaveWasPaused = state.paused;
     state.paused = true; window.updateSpeedButtons(0);
     renderLeaveRows();
@@ -3403,60 +3382,23 @@ async function initScene(){
   }
   function renderLeaveRows(){
     let P = leavePick, rows = [];
-    // dishwasher / laundry
-    [['dish','🍽️ Dishwasher',DISH_RATED_KW*DISH_NOMINAL_HOURS,DISH_NOMINAL_HOURS,state.dish.running,state.dish.overdueHoursRaw],
-     ['laundry','👕 Laundry',LAUNDRY_RATED_KW*LAUNDRY_NOMINAL_HOURS,LAUNDRY_NOMINAL_HOURS,state.laundry.running,state.laundry.overdueHoursRaw]].forEach(([k,name,kwh,hrs,running,od])=>{
-      if(!state.devices[k==='dish'?'dishwasher':'laundry']) return;
-      let html = '<div class="leave-row"><div class="leave-row-head"><span class="leave-row-name">'+name+'</span>';
-      if(running){ rows.push(html+'<span class="leave-detail" style="margin:0">Running now.</span></div></div>'); return; }
-      html += optBtn(k,'none',"Don't schedule",P[k]===null) + optBtn(k,'pick','Schedule a start time',P[k]!==null) + '</div>';
-      html += '<div class="leave-detail">Last run '+od.toFixed(0)+' hours ago.</div>';
-      if(P[k]!==null) html += hourStripHtml(k, P[k]) + '<div class="leave-detail">'+runCostText(kwh,hrs,P[k])+'</div>';
-      rows.push(html+'</div>');
-    });
-    // thermostat
-    {
-      let html = '<div class="leave-row"><div class="leave-row-head"><span class="leave-row-name">🌡️ Thermostat</span>'
-        + optBtn('thermoOn','no','Keep at '+P.homeSetpoint+'°F',!P.thermoOn) + optBtn('thermoOn','yes','Set an away temperature',P.thermoOn) + '</div>';
-      if(P.thermoOn){
-        html += '<div class="leave-detail">While Remy is out: <b id="leaveThermoVal">'+P.thermoAway+'°F</b> <input type="range" min="62" max="82" value="'+P.thermoAway+'" id="leaveThermoSlider" style="width:220px;vertical-align:middle"></div>'
-          + '<div class="leave-detail">Switch back to <b>'+P.homeSetpoint+'°F</b> at:</div>' + hourStripHtml('thermoBack', P.thermoBack)
-          + '<div class="leave-note">The household is still home, so comfort keeps counting while Remy is out.</div>';
-      }
-      rows.push(html+'</div>');
-    }
-    // hot water
-    if(state.devices.hotwater){
-      let html = '<div class="leave-row"><div class="leave-row-head"><span class="leave-row-name">🚿 Hot water</span>'
-        + optBtn('hwOff','no', state.hwOn?'Leave on':'Leave as is (off)',!P.hwOff) + optBtn('hwOff','yes','Turn off while away',P.hwOff) + '</div>';
-      if(P.hwOff) html += '<div class="leave-detail">Turn back on at:</div>' + hourStripHtml('hwBack', P.hwBack);
-      rows.push(html+'</div>');
-    }
-    // EV charging for when the car is back
-    if(state.devices.ev){
-      let pct = Math.round(100*Math.max(0,state.ev.socKwh-EV_COMMUTE_KWH)/EV_CAPACITY_KWH);
-      let html = '<div class="leave-row"><div class="leave-row-head"><span class="leave-row-name">🔌 Car charging</span>'
-        + optBtn('ev','now','⚡ Charge as soon as home',P.ev==='now') + optBtn('ev','cheap','🌙 Cheapest hours only (midnight–6 AM)',P.ev==='cheap') + optBtn('ev','off',"⏸ Don't charge",P.ev==='off') + '</div>'
-        + '<div class="leave-detail">After today\'s trip the battery will be at about '+pct+'%. Charging at '+EV_CHARGE_KW+' kW costs ~$'+(EV_CHARGE_KW*TOU_RATES_24[18]).toFixed(2)+'/hour at peak vs ~$'+(EV_CHARGE_KW*TOU_RATES_24[2]).toFixed(2)+'/hour overnight.</div>';
-      rows.push(html+'</div>');
-    }
+    const onOff = (k, name)=>'<div class="leave-row"><div class="leave-row-head"><span class="leave-row-name">'+name+'</span>'
+      + optBtn(k,'on','On',P[k]) + optBtn(k,'off','Off',!P[k]) + '</div></div>';
+    rows.push('<div class="leave-row"><div class="leave-row-head"><span class="leave-row-name">🌡️ Thermostat</span>'
+      + '<b id="leaveThermoVal">'+P.setpoint+'°F</b> <input type="range" min="62" max="82" value="'+P.setpoint+'" id="leaveThermoSlider" style="width:200px;vertical-align:middle"></div>'
+      + '<div class="leave-note">The household is still home, so comfort keeps counting while Remy is out.</div></div>');
+    if(state.devices.hotwater) rows.push(onOff('hw','🚿 Water heater'));
+    if(state.devices.lights)   rows.push(onOff('lights','💡 Lights'));
+    if(state.devices.tv)       rows.push(onOff('tv','📺 TV'));
+    if(state.devices.dishwasher && state.dish.running)  rows.push('<div class="leave-row"><div class="leave-row-head"><span class="leave-row-name">🍽️ Dishwasher</span><span class="leave-detail" style="margin:0">Running — it will finish on its own.</span></div></div>');
+    if(state.devices.laundry && state.laundry.running)  rows.push('<div class="leave-row"><div class="leave-row-head"><span class="leave-row-name">👕 Laundry</span><span class="leave-detail" style="margin:0">Running — it will finish on its own.</span></div></div>');
     leaveRowsEl.innerHTML = rows.join('');
     let slider = document.getElementById('leaveThermoSlider');
-    if(slider) slider.addEventListener('input', e=>{ leavePick.thermoAway = +e.target.value; document.getElementById('leaveThermoVal').textContent = leavePick.thermoAway+'°F'; });
+    if(slider) slider.addEventListener('input', e=>{ leavePick.setpoint = +e.target.value; document.getElementById('leaveThermoVal').textContent = leavePick.setpoint+'°F'; });
   }
   leaveRowsEl.addEventListener('click', evt=>{
-    let b = evt.target.closest('button'); if(!b) return;
-    let f = b.dataset.field, P = leavePick;
-    if(b.classList.contains('hour-btn')){ P[f] = +b.dataset.hour; }
-    else if(f==='dish' || f==='laundry'){
-      if(b.dataset.value==='none') P[f] = null;
-      else if(P[f]===null){ // default suggestion: the first cheapest hour available
-        let hrs = nextHours(); P[f] = hrs.find(h=>tierAt(h)==='super') ?? hrs[0];
-      }
-    }
-    else if(f==='thermoOn') P.thermoOn = b.dataset.value==='yes';
-    else if(f==='hwOff') P.hwOff = b.dataset.value==='yes';
-    else if(f==='ev') P.ev = b.dataset.value;
+    let b = evt.target.closest('button.leave-opt'); if(!b) return;
+    leavePick[b.dataset.field] = b.dataset.value==='on';
     renderLeaveRows();
   });
   function closeLeaveScreen(){
@@ -3470,21 +3412,12 @@ async function initScene(){
   });
   document.getElementById('leave-go-btn').addEventListener('click', ()=>{
     let P = leavePick;
-    // commit schedules (each logged), then leave
-    for(const k of ['dish','laundry']){
-      if(P[k]!==null && !(k==='dish'?state.dish.running:state.laundry.running)) setSchedule(k, P[k]);
-      else clearSchedule(k);
-    }
-    if(P.thermoOn){
-      if(P.thermoAway!==state.setpoint) setThermostat(P.thermoAway);
-      setSchedule('thermo', P.thermoBack, P.homeSetpoint);
-    }
-    if(P.hwOff){
-      if(state.hwOn) toggleHotWater(false);
-      setSchedule('hw', P.hwBack);
-    }
-    setEvChargeMode(P.ev);
-    logEvent('participant_adjustment','leave_screen_confirm',{device:'car',dish_at:P.dish,laundry_at:P.laundry,thermo_away:P.thermoOn?P.thermoAway:null,thermo_back_at:P.thermoOn?P.thermoBack:null,hw_off_until:P.hwOff?P.hwBack:null,ev_mode:P.ev});
+    // apply only what changed (each change logged by its own setter), then leave
+    if(P.setpoint!==state.setpoint) setThermostat(P.setpoint);
+    if(state.devices.hotwater && P.hw!==state.hwOn) toggleHotWater(P.hw);
+    if(state.devices.lights && P.lights!==state.lightsOn) toggleLights(P.lights);
+    if(state.devices.tv && P.tv!==state.tvOn){ toggleTv(P.tv); if(!P.tv && avatarSitReason==='tv') releaseAvatarAction(); }
+    logEvent('participant_adjustment','leave_screen_confirm',{device:'car',setpoint:P.setpoint,hw_on:P.hw,lights_on:P.lights,tv_on:P.tv});
     closeLeaveScreen();
     departForWork();
   });
@@ -3547,7 +3480,7 @@ async function initScene(){
     if(state.workJustReturned){
       state.workJustReturned = false;
       onWorkReturn();
-      let modeText = state.ev.mode==='now' ? 'it will start charging right away' : state.ev.mode==='cheap' ? 'it will charge in the cheapest hours (midnight–6 AM)' : 'charging is switched off';
+      let modeText = state.ev.mode==='now' ? 'it will start charging right away' : 'charging is switched off';
       if(!state.devices.ev) enqueueRemyToast({ title:"Remy's home!", text:'Back from work on the bus.', accent:'#4ade80' });
       else enqueueRemyToast({ title:"Remy's home!", text:'The car is at '+Math.round(100*state.ev.socKwh/EV_CAPACITY_KWH)+'% — '+modeText+'. Change this at the 🔌 charger.', accent:'#4ade80' });
     }

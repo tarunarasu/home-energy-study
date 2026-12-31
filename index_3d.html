@@ -19,6 +19,10 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
 #game-layout{display:flex;gap:14px}
 #scene-container{flex:1;height:min(85vh,1100px);background:#0f172a;border:1px solid rgba(255,255,255,0.08);border-radius:8px;overflow:hidden;position:relative}
 #scene-container canvas{display:block;width:100%;height:100%}
+#remy-menu{position:absolute;z-index:20;display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(15,23,42,0.92);border:1px solid rgba(167,139,250,0.6);box-shadow:0 6px 24px rgba(0,0,0,0.45)}
+#remy-menu button{background:linear-gradient(180deg,#8b5cf6,#6d28d9);color:#fff;border:none;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer;min-height:40px;white-space:nowrap}
+#remy-menu button:active{transform:scale(0.95)}
+#remy-menu button.loading{opacity:0.55}
 #scene-status{position:absolute;top:8px;left:12px;font-size:11px;color:rgba(255,255,255,0.4);font-family:'Courier New',monospace;pointer-events:none}
 #css2d-layer{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
 .room-label{font-size:16px;font-weight:600;color:rgba(255,255,255,0.55);text-transform:uppercase;letter-spacing:0.5px;pointer-events:none;white-space:nowrap}
@@ -458,7 +462,7 @@ h1{font-size:32px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:0.
   </div>
 </div>
 <div id="game-layout">
-  <div id="scene-container"><div id="scene-status">loading…</div><div id="css2d-layer"></div>
+  <div id="scene-container"><div id="remy-menu" style="display:none"><button data-act="dance">💃 Dance</button><button data-act="wave">👋 Wave</button><button data-act="stop">✋ Stop dancing</button></div><div id="scene-status">loading…</div><div id="css2d-layer"></div>
     <div id="tutorial-step-card" style="display:none">
       <div class="tut-card-body">
         <div class="tut-guide-name">Remy</div>
@@ -2497,8 +2501,9 @@ async function initScene(){
   // the way and isn't part of what's being arranged.
   // ══════════════════════════════════════════════════════════════════════
   let avatar = null, avatarMixer = null, walkAction = null, walkClipReady = false, walkActive = false;
-  let waveAction = null, sitAction = null, lieAction = null, wakeAction = null;
+  let waveAction = null, sitAction = null, lieAction = null, wakeAction = null, danceAction = null;
   let avatarBusyAction = null; // the one-shot/held action (wave/sit/lie) currently owning the avatar, or null when walk/idle is in control
+  let avatarHit = null;
   let avatarSitReason = null; // 'tv' | null — set while Remy is seated on the couch watching TV
   if(!ARRANGE_MODE){
     // "Walking Remy.fbx" is a single Mixamo export bundling mesh+skeleton+
@@ -2519,6 +2524,11 @@ async function initScene(){
     tagShadows(avatar);
     scene.add(avatar);
 
+    // invisible click target so the player can tap Remy for the action menu
+    // (child of the avatar, so in its scaled-down units: ~0.9 wide, 2.2 tall)
+    avatarHit = new THREE.Mesh(new THREE.CylinderGeometry(0.45/REMY_SCALE, 0.45/REMY_SCALE, 2.2/REMY_SCALE, 10), new THREE.MeshBasicMaterial());
+    avatarHit.position.y = 1.1/REMY_SCALE; avatarHit.visible = false;
+    avatar.add(avatarHit);
     avatarMixer = new THREE.AnimationMixer(avatar);
     // "Take 001" is an empty leftover track Mixamo exports alongside the
     // real clip — the actual walk animation is always the other one.
@@ -2569,6 +2579,8 @@ async function initScene(){
       loadRemyActionClip('Male Laying Pose Remy.fbx', true),
       loadRemyActionClip('Waking Remy.fbx', true),
     ]);
+    // the dance clip is big, so it's fetched in the background once the game is playable
+    window.loadRemyDance = ()=>{ if(!window.loadRemyDance.p) window.loadRemyDance.p = loadRemyActionClip('Shuffling Remy.fbx', true).then(a=>{ danceAction = a; }).catch(e=>console.warn('dance clip failed to load', e)); return window.loadRemyDance.p; };
   }
   // Plays an action exclusively (disabling walk + any other one-shot action)
   // — `enabled`, not weight, is what's toggled, since fading weight is
@@ -2578,7 +2590,7 @@ async function initScene(){
   // which is a single-frame held pose).
   function playAvatarAction(action, loop){
     if(walkAction) walkAction.enabled = false;
-    [waveAction, sitAction, lieAction, wakeAction].forEach(a=>{ if(a && a!==action) a.enabled = false; });
+    [waveAction, sitAction, lieAction, wakeAction, danceAction].forEach(a=>{ if(a && a!==action) a.enabled = false; });
     avatarBusyAction = action;
     if(!action) return;
     action.enabled = true;
@@ -2957,7 +2969,7 @@ async function initScene(){
       hoveredId = id;
       if(hoveredId && hoveredId!==selectedId) setApplianceHighlight(appliances[hoveredId], 0.15);
     }
-    renderer.domElement.style.cursor = id ? 'pointer' : 'default';
+    renderer.domElement.style.cursor = (id || (!ARRANGE_MODE && raycastRemy())) ? 'pointer' : 'default';
   });
   // one path for tapping an appliance — from the 3D object or from its label pill
   function onApplianceTap(id){
@@ -2973,11 +2985,50 @@ async function initScene(){
     }
   }
   let justDragged = false; // set by arrange mode below, so a drag-release doesn't also trigger a click
+  // ── Sims-style action menu: tap Remy to get a little pop-up of things he can do
+  const remyMenuEl = document.getElementById('remy-menu');
+  function raycastRemy(){
+    if(!avatarHit || !avatar || !avatar.visible) return false;
+    raycaster.setFromCamera(pointerNDC, camera);
+    return raycaster.intersectObject(avatarHit, false).length > 0;
+  }
+  function closeRemyMenu(){ remyMenuEl.style.display = 'none'; }
+  function openRemyMenu(evt){
+    let r = container.getBoundingClientRect();
+    remyMenuEl.querySelector('[data-act="dance"]').classList.toggle('loading', !danceAction);
+    remyMenuEl.style.display = 'flex';
+    let w = remyMenuEl.offsetWidth, h = remyMenuEl.offsetHeight;
+    remyMenuEl.style.left = Math.max(6, Math.min(r.width - w - 6, evt.clientX - r.left - w/2)) + 'px';
+    remyMenuEl.style.top  = Math.max(6, Math.min(r.height - h - 6, evt.clientY - r.top - h - 14)) + 'px';
+  }
+  remyMenuEl.addEventListener('click', (evt)=>{
+    evt.stopPropagation();
+    let b = evt.target.closest('button'); if(!b) return;
+    let act = b.dataset.act;
+    closeRemyMenu();
+    if(act === 'dance'){
+      if(!danceAction){ enqueueRemyToast({ title:'Warming up…', text:'Remy is still stretching — try again in a few seconds.', accent:'#a78bfa' }); if(window.loadRemyDance) window.loadRemyDance(); return; }
+      pendingApplianceId = null; avatar.userData.waypoints = [];
+      playAvatarAction(danceAction, true); // keeps dancing until he's sent somewhere else
+      logEvent('remy_interaction','dance',{});
+    } else if(act === 'wave' && waveAction){
+      pendingApplianceId = null; avatar.userData.waypoints = [];
+      playAvatarAction(waveAction, false);
+      logEvent('remy_interaction','wave',{});
+    } else if(act === 'stop'){
+      if(avatarBusyAction === danceAction) releaseAvatarAction();
+    }
+  });
   renderer.domElement.addEventListener('click', (evt)=>{
     if(justDragged) return;
+    if(remyMenuEl.style.display === 'flex'){ closeRemyMenu(); return; } // first tap elsewhere just closes the menu
     if(state.sleeping) return; // asleep: scene clicks are ignored, only the Wake up button ends sleep
     if(state.work.away || remyInCar) return; // Remy's at work: nobody home to do anything
     updatePointerNDC(evt);
+    if(!ARRANGE_MODE && raycastRemy() && !avatarSitReason){
+      remyMenuEl.querySelector('[data-act="stop"]').style.display = (danceAction && avatarBusyAction === danceAction) ? '' : 'none';
+      openRemyMenu(evt); return;
+    }
     let id = raycastAppliance();
     if(id){ onApplianceTap(id); return; }
     if(isPhoneLandscape() && document.body.classList.contains('panel-open')){ setPanelOpen(false); } // tapping the house closes the phone drawer
@@ -3807,6 +3858,7 @@ async function initScene(){
   {
     let sb = document.getElementById('start-btn'), kb = document.getElementById('skip-tutorial-btn');
     sb.disabled = false; kb.disabled = false; sb.textContent = "Let's go! →";
+    if(window.loadRemyDance) window.loadRemyDance();
   }
 
   // bouncing pointer + pulsing glow on whichever device the current step
